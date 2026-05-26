@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phardee — User Flows & Mockups</title>
+<style>
+:root{
+  --bg:#FAFAF8;--surface:#fff;--text:#2C2C2A;--text-sec:#5F5E5A;--text-ter:#888780;
+  --border:#E5E5E0;--border-2:#D3D1C7;
+  --teal:#1D9E75;--teal-soft:#E1F5EE;--teal-ink:#04342C;--teal-dark:#0F6E56;
+  --purple:#534AB7;--purple-soft:#EEEDFE;--purple-ink:#26215C;--purple-dark:#3C3489;
+  --amber:#BA7517;--amber-soft:#FAEEDA;--amber-ink:#412402;--amber-dark:#854F0B;
+  --rose:#A32D2D;--rose-soft:#FCEBEB;--rose-ink:#501313;
+  --green:#3B6D11;--green-soft:#EAF3DE;
+  --gray-soft:#F1EFE8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+body{padding:0 0 60px}
+.container{max-width:760px;margin:0 auto;padding:24px 16px}
+
+/* Header */
+.hero-head{padding:32px 16px 16px;text-align:center;background:linear-gradient(180deg,var(--teal-soft) 0%,transparent 100%)}
+.hero-head h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-0.5px;color:var(--teal-ink)}
+.hero-head .sub{font-size:14px;color:var(--teal-dark);margin-top:6px}
+.hero-head .meta{font-size:11px;color:var(--text-ter);margin-top:12px}
+
+/* Nav */
+.nav{position:sticky;top:0;background:rgba(250,250,248,0.95);backdrop-filter:blur(8px);border-bottom:0.5px solid var(--border);padding:10px 16px;z-index:10;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+.nav a{color:var(--text-sec);text-decoration:none;font-size:12px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--gray-soft)}
+.nav a:hover{background:var(--border)}
+.nav a.flow1{background:var(--gray-soft)}
+.nav a.flow2{background:var(--purple-soft);color:var(--purple-dark)}
+.nav a.flow3{background:var(--teal-soft);color:var(--teal-dark)}
+
+/* Section heading */
+section{margin-bottom:60px;scroll-margin-top:60px}
+.section-head{padding:16px 0 8px;border-bottom:0.5px solid var(--border);margin-bottom:24px}
+.section-head .num{font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-ter)}
+.section-head h2{margin:4px 0 0;font-size:22px;font-weight:600;color:var(--text)}
+.section-head .desc{font-size:13px;color:var(--text-sec);margin-top:6px;line-height:1.6}
+
+.row{display:grid;grid-template-columns:210px 1fr;gap:22px;align-items:center;padding:14px 0}
+@media (max-width:560px){
+  .row{grid-template-columns:1fr;gap:14px}
+  .row .mockup{margin:0 auto}
+}
+
+/* Mockup base */
+.mockup{width:200px;height:360px;background:#FAFAF8;border:0.5px solid var(--border-2);border-radius:28px;padding:10px 8px;display:flex;flex-direction:column;position:relative;overflow:hidden;font-family:system-ui}
+.mockup .topbar{height:14px;display:flex;justify-content:space-between;font-size:9px;color:#888780;padding:0 6px;margin-bottom:6px}
+.mockup .screen{flex:1;display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:18px;padding:10px 10px 12px;overflow:hidden}
+
+/* Step card description */
+.step-card{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:14px 18px}
+.step-num{font-size:11px;font-weight:600;letter-spacing:0.5px;margin-bottom:4px}
+.step-num.teal{color:var(--teal)}
+.step-num.purple{color:var(--purple)}
+.step-num.gray{color:var(--text-ter)}
+.step-num.amber{color:var(--amber-dark)}
+.step-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:6px}
+.step-body{font-size:13px;color:var(--text-sec);line-height:1.6}
+.step-body code{background:var(--gray-soft);padding:1px 5px;border-radius:4px;font-size:12px}
+.step-body b{color:var(--text)}
+.arrow{display:flex;justify-content:center;padding:6px 0;color:var(--text-ter);font-size:16px}
+.branch{display:flex;justify-content:center;padding:6px 0;color:var(--text-ter);font-size:11px;gap:24px}
+.branch span:first-child{color:var(--teal);font-weight:600}
+.branch span:last-child{color:var(--rose);font-weight:600}
+
+/* === COMMON MOCKUP ELEMENTS === */
+.greet{padding:2px 4px 5px;display:flex;justify-content:space-between;align-items:flex-start}
+.greet .hi{font-size:9px;color:#888780}
+.greet .name{font-size:12px;font-weight:600;color:#2C2C2A;margin-top:1px}
+.greet .bell{width:26px;height:26px;border-radius:13px;background:#F1EFE8;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+.topnav{display:flex;align-items:center;justify-content:space-between;padding-bottom:4px;border-bottom:0.5px solid #E5E5E0;margin-bottom:2px}
+.topnav .l{font-size:11px;color:#5F5E5A}
+.topnav .t{font-size:10px;font-weight:600;color:#2C2C2A}
+
+.sec{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.sec .ti{font-size:11px;font-weight:600;color:#2C2C2A}
+.sec .lk{font-size:9px;color:#534AB7}
+.sec .ct{background:#1D9E75;color:#fff;font-size:8px;padding:2px 6px;border-radius:999px;font-weight:600;margin-left:auto}
+
+.chips{display:flex;gap:3px;flex-wrap:wrap}
+.chips-h{display:flex;gap:4px;overflow:hidden}
+.ch{font-size:8px;padding:4px 9px;border-radius:999px;background:#F1EFE8;color:#444441;white-space:nowrap}
+.ch.on-purple{background:#534AB7;color:#fff;font-weight:600}
+.ch.on-teal{background:#1D9E75;color:#fff;font-weight:600}
+.section-mini{font-size:8px;font-weight:600;color:#2C2C2A;margin-top:2px}
+.field-mini{font-size:8px;color:#888780;margin-top:1px}
+
+.pill{font-size:7px;font-weight:600;padding:2px 6px;border-radius:999px}
+.pill-open{background:#EEF2FF;color:#534AB7}
+.pill-match{background:#EAF3DE;color:#3B6D11}
+.pill-applied{background:#FAEEDA;color:#854F0B}
+
+/* === FLOW 1: SIGNUP ELEMENTS === */
+.signup-svg-wrap{display:flex;justify-content:center;padding:20px 0;background:var(--surface);border-radius:12px;border:0.5px solid var(--border);margin-bottom:24px}
+.signup-svg-wrap svg{max-width:100%;height:auto}
+
+/* === FLOW 2: PHARMACY ELEMENTS === */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.stat{border-radius:10px;padding:7px 8px}
+.stat .v{font-size:18px;font-weight:700;line-height:1.1}
+.stat .l{font-size:8px;margin-top:1px}
+.s-p{background:#EEEDFE}.s-p .v,.s-p .l{color:#26215C}
+.s-t{background:#E1F5EE}.s-t .v,.s-t .l{color:#04342C}
+.s-a{background:#FAEEDA}.s-a .v,.s-a .l{color:#412402}
+.s-r{background:#FBEAF0}.s-r .v,.s-r .l{color:#4B1528}
+
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:auto}
+.cta-p{background:#534AB7;color:#fff;border-radius:10px;padding:9px;text-align:center}
+.cta-p .b{font-size:11px;font-weight:600}
+.cta-p .s{font-size:7px;opacity:0.85;margin-top:1px}
+.cta-s{background:#fff;border:1px solid #534AB7;color:#26215C;border-radius:10px;padding:9px;text-align:center}
+.cta-s .b{font-size:11px;font-weight:600}
+.cta-s .s{font-size:7px;color:#3C3489;margin-top:1px}
+
+.job-card{background:#fff;border:0.5px solid #E5E5E0;border-radius:10px;padding:7px 9px}
+.job-card.applied{border:1px solid #BA7517;background:#FFFCF5}
+.job-card.matched{border:1px solid #1D9E75;background:#E1F5EE}
+.job-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.job-card .info{flex:1;min-width:0}
+.job-card .ph{font-size:9px;font-weight:600;color:#2C2C2A}
+.job-card .ti{font-size:8px;color:#444441;margin-top:1px}
+.job-card .mt{font-size:7px;color:#888780;margin-top:1px}
+.job-card .price{font-size:11px;font-weight:700;color:#1D9E75;text-align:right;line-height:1.1}
+.job-card .ppl{font-size:7px;color:#888780;text-align:right;margin-top:1px}
+
+.cal{background:#fff;border:0.5px solid #E5E5E0;border-radius:8px;padding:6px}
+.cal .mo{font-size:9px;font-weight:600;text-align:center;color:#2C2C2A;margin-bottom:3px}
+.cal .days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:7px;text-align:center;color:#888780}
+.cal .dn{padding:2px 0}
+.cal .d{padding:3px 0;border-radius:4px;color:#2C2C2A}
+.cal .d.on{background:#534AB7;color:#fff;font-weight:600}
+.cal .d.disabled{color:#D3D1C7}
+
+.summary{background:#fff;border:0.5px solid #E5E5E0;border-radius:10px;padding:7px 9px}
+.summary .ti{font-size:11px;font-weight:600;color:#2C2C2A;margin-bottom:3px}
+.summary .ln{font-size:8px;color:#5F5E5A;display:flex;align-items:center;gap:4px;margin-top:1px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.stat3{background:#F1EFE8;border-radius:8px;padding:5px;text-align:center}
+.stat3 .v{font-size:13px;font-weight:700;line-height:1}
+.stat3 .l{font-size:7px;color:#888780;margin-top:2px}
+
+.tabs{display:flex;gap:4px;padding:3px;background:#F1EFE8;border-radius:8px}
+.tab{flex:1;text-align:center;padding:5px;border-radius:6px;font-size:8px;font-weight:600;color:#888780;display:flex;align-items:center;justify-content:center;gap:3px}
+.tab.on{background:#fff;color:#2C2C2A;box-shadow:0 1px 2px rgba(0,0,0,0.06)}
+
+.app-card{background:#fff;border:0.5px solid #E5E5E0;border-radius:10px;padding:7px;position:relative}
+.app-card.ai{border:1px solid #BA7517;background:#FFFCF5}
+.rank{position:absolute;top:-5px;left:-3px;width:18px;height:18px;border-radius:9px;background:#888780;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rank.gold{background:#EF9F27}
+.app-top{display:flex;gap:6px;align-items:flex-start}
+.avatar{width:32px;height:32px;border-radius:16px;background:#14B8A6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
+.app-info{flex:1;min-width:0}
+.app-info .nm{font-size:10px;font-weight:600;color:#2C2C2A}
+.app-info .me{font-size:7px;color:#888780;margin-top:1px}
+.app-info .li{font-size:7px;color:#1D9E75;margin-top:1px}
+.score-bx{width:34px;height:34px;border-radius:8px;background:#FAEEDA;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.score-bx .n{font-size:12px;font-weight:700;color:#854F0B;line-height:1}
+.score-bx .l{font-size:6px;color:#BA7517;line-height:1;margin-top:1px}
+.app-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:5px}
+.b-ghost{background:#fff;border:0.5px solid #E5E5E0;border-radius:7px;padding:5px;text-align:center;font-size:8px;color:#5F5E5A;font-weight:500}
+.b-pri-purple{background:#534AB7;color:#fff;border-radius:7px;padding:5px;text-align:center;font-size:8px;font-weight:600}
+
+/* Alert modal */
+.alert-bg{flex:1;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;border-radius:10px;padding:10px}
+.alert-card{background:#fff;border-radius:14px;width:90%;padding:14px;display:flex;flex-direction:column;align-items:stretch}
+.alert-card.center{align-items:center}
+.alert-icon{width:48px;height:48px;border-radius:24px;background:#E1F5EE;display:flex;align-items:center;justify-content:center;font-size:24px;color:#1D9E75;margin-bottom:8px}
+.alert-title{font-size:11px;font-weight:600;color:#2C2C2A;text-align:center;margin-bottom:6px}
+.alert-body{font-size:8px;color:#444441;text-align:center;line-height:1.6;margin-bottom:10px}
+.alert-body b{color:#04342C}
+.alert-warn{background:#FAEEDA;color:#854F0B;font-size:7px;padding:5px;border-radius:6px;margin-bottom:10px;text-align:center}
+.alert-price{font-size:14px;font-weight:700;color:#0F6E56}
+.alert-btns{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%}
+.al-cancel{background:#F1EFE8;color:#5F5E5A;border-radius:6px;padding:6px;text-align:center;font-size:9px;font-weight:500}
+.al-ok-purple{background:#534AB7;color:#fff;border-radius:6px;padding:6px;text-align:center;font-size:9px;font-weight:600}
+.al-ok-teal{background:#1D9E75;color:#fff;border-radius:6px;padding:6px;text-align:center;font-size:9px;font-weight:600}
+
+/* === FLOW 3: PHARMACIST ELEMENTS === */
+.avail{background:#E1F5EE;border:1px solid #1D9E75;border-radius:10px;padding:8px 9px;display:flex;justify-content:space-between;align-items:center}
+.avail .l{font-size:9px;font-weight:600;color:#04342C}
+.avail .s{font-size:7px;color:#0F6E56;margin-top:1px}
+.avail .toggle{width:30px;height:18px;background:#1D9E75;border-radius:9px;position:relative}
+.avail .toggle::after{content:'';position:absolute;top:2px;right:2px;width:14px;height:14px;background:#fff;border-radius:7px}
+.search{background:#F1EFE8;border-radius:10px;padding:7px 9px;display:flex;align-items:center;gap:5px;font-size:9px;color:#888780}
+
+.hero{background:linear-gradient(135deg,#E1F5EE,#fff);border:0.5px solid #E5E5E0;border-radius:10px;padding:8px 9px}
+.hero .pn{font-size:11px;font-weight:600;color:#04342C}
+.hero .lo{font-size:8px;color:#0F6E56;margin-top:1px;display:flex;align-items:center;gap:3px}
+.hero .pr{font-size:18px;font-weight:700;color:#04342C;margin-top:5px}
+.hero .pr-sub{font-size:8px;color:#0F6E56}
+.info-row{display:flex;gap:5px;align-items:center;font-size:8px;color:#444441}
+.match-bx{background:#FAEEDA;border-radius:8px;padding:5px 8px;display:flex;justify-content:space-between;align-items:center}
+.match-bx .l{font-size:8px;color:#854F0B;font-weight:600}
+.match-bx .n{font-size:13px;font-weight:700;color:#412402}
+.b-apply{background:#1D9E75;color:#fff;border-radius:10px;padding:10px;text-align:center;font-size:11px;font-weight:600;margin-top:auto}
+.b-applied-state{background:#FAEEDA;color:#854F0B;border:1px solid #BA7517;border-radius:10px;padding:10px;text-align:center;font-size:10px;font-weight:600;margin-top:auto}
+.success-bx{background:#E1F5EE;border:1px solid #1D9E75;border-radius:10px;padding:10px;text-align:center}
+.success-bx .ic{font-size:22px;color:#1D9E75;margin-bottom:4px}
+.success-bx .t{font-size:11px;font-weight:600;color:#04342C}
+.success-bx .b{font-size:8px;color:#0F6E56;margin-top:3px;line-height:1.5}
+.success-bx .ai{margin-top:6px;background:#fff;border-radius:8px;padding:5px;display:flex;justify-content:space-between;align-items:center}
+.success-bx .ai .l{font-size:8px;color:#0F6E56}
+.success-bx .ai .n{font-size:12px;font-weight:700;color:#1D9E75}
+
+/* Chat */
+.chat-head{display:flex;align-items:center;gap:6px;padding-bottom:4px;border-bottom:0.5px solid #E5E5E0;margin-bottom:3px}
+.chat-head .av-teal{width:24px;height:24px;border-radius:12px;background:#E1F5EE;color:#0F6E56;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.chat-head .av-purple{width:24px;height:24px;border-radius:12px;background:#EEEDFE;color:#3C3489;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.chat-head .n{font-size:10px;font-weight:600;color:#2C2C2A}
+.sys-pill{align-self:center;background:#EAF3DE;color:#3B6D11;font-size:7px;font-weight:600;padding:3px 8px;border-radius:999px;text-align:center;margin:3px 0}
+.sys-pill-amber{align-self:center;background:#FAEEDA;color:#854F0B;font-size:7px;font-weight:600;padding:3px 8px;border-radius:999px;text-align:center;margin:3px 0}
+.bub-purple-mine{align-self:flex-end;background:#534AB7;color:#fff;border-radius:12px 12px 4px 12px;padding:5px 8px;font-size:8px;max-width:70%}
+.bub-purple-them{align-self:flex-start;background:#EEEDFE;color:#26215C;border-radius:12px 12px 12px 4px;padding:5px 8px;font-size:8px;max-width:70%}
+.bub-teal-mine{align-self:flex-end;background:#1D9E75;color:#fff;border-radius:12px 12px 4px 12px;padding:5px 8px;font-size:8px;max-width:70%}
+.bub-teal-them{align-self:flex-start;background:#E1F5EE;color:#04342C;border-radius:12px 12px 12px 4px;padding:5px 8px;font-size:8px;max-width:70%}
+.compose{display:flex;gap:4px;margin-top:auto;align-items:center}
+.compose .plus{width:22px;height:22px;border-radius:11px;background:#F1EFE8;color:#5F5E5A;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.compose .in{flex:1;background:#F1EFE8;border-radius:11px;padding:4px 8px;font-size:8px;color:#888780}
+.compose .sd-purple{width:22px;height:22px;border-radius:11px;background:#534AB7;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.compose .sd-teal{width:22px;height:22px;border-radius:11px;background:#1D9E75;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<header class="hero-head">
+  <h1>Phardee — User Flows</h1>
+  <div class="sub">flow + mockup ของแอพ · เภสัชกร × ร้านยา matching</div>
+  <div class="meta">v0.1.1 · 2026-05-26 · 7 / 7 flows · live: 1-5,7 · proposed: 6</div>
+</header>
+
+<nav class="nav">
+  <a href="#flow1" class="flow1">1 · Signup</a>
+  <a href="#flow2" class="flow2">2 · Pharmacy posts</a>
+  <a href="#flow3" class="flow3">3 · Pharmacist applies</a>
+  <a href="#flow4" class="flow4">4 · Match + Counter</a>
+  <a href="#flow5" class="flow5">5 · จภก.1 lifecycle</a>
+  <a href="#flow6" class="flow6">6 · Payment + Escrow</a>
+  <a href="#flow7" class="flow7">7 · KYC Tier 1</a>
+</nav>
+
+<style>
+.nav a.flow4{background:linear-gradient(90deg,var(--purple-soft) 50%,var(--teal-soft) 50%);color:var(--text)}
+.nav a.flow5{background:var(--amber-soft);color:var(--amber-dark)}
+.nav a.flow6{background:#E6F1FB;color:#0C447C;border:0.5px dashed #378ADD}
+.nav a.flow7{background:var(--teal-soft);color:var(--teal-dark)}
+</style>
+
+<div class="container">
+
+<!-- =================================================================== -->
+<!-- FLOW 1: SIGNUP + KYC -->
+<!-- =================================================================== -->
+<section id="flow1">
+  <div class="section-head">
+    <div class="num">FLOW 1 / 6</div>
+    <h2>Signup + KYC</h2>
+    <div class="desc">User ใหม่จากเปิดแอพครั้งแรก จนได้ verified badge — 7 step · ผ่าน PDPA gate · 3 ทางเข้า auth · split ตาม role · ส่งใบให้ admin ตรวจ ~24 ชม.</div>
+  </div>
+
+  <div class="signup-svg-wrap">
+    <svg viewBox="0 0 680 920" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#888780"/>
+        </marker>
+        <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#E24B4A"/>
+        </marker>
+      </defs>
+
+      <rect x="240" y="20" width="200" height="60" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="252" y="38" font-size="10" fill="#888780" font-weight="600">STEP 1</text>
+      <text x="252" y="56" font-size="13" fill="#2C2C2A" font-weight="500">Welcome screen</text>
+      <text x="252" y="71" font-size="11" fill="#888780">role tabs · auth buttons</text>
+      <line x1="340" y1="80" x2="340" y2="105" stroke="#888780" stroke-width="1.5" marker-end="url(#arr)"/>
+
+      <rect x="220" y="110" width="240" height="64" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+      <text x="232" y="128" font-size="10" fill="#854F0B" font-weight="600">STEP 2 · GATE</text>
+      <text x="232" y="146" font-size="13" fill="#412402" font-weight="500">PDPA consent modal</text>
+      <text x="232" y="162" font-size="11" fill="#854F0B">first launch only · cannot dismiss</text>
+      <line x1="340" y1="174" x2="340" y2="200" stroke="#888780" stroke-width="1.5" marker-end="url(#arr)"/>
+
+      <text x="305" y="195" font-size="10" fill="#888780" font-weight="600" text-anchor="middle">เลือกวิธี</text>
+      <line x1="340" y1="205" x2="105" y2="225" stroke="#888780" stroke-width="1"/>
+      <line x1="340" y1="205" x2="340" y2="225" stroke="#888780" stroke-width="1"/>
+      <line x1="340" y1="205" x2="575" y2="225" stroke="#888780" stroke-width="1"/>
+
+      <rect x="20" y="225" width="170" height="60" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="32" y="243" font-size="10" fill="#888780" font-weight="600">3a</text>
+      <text x="32" y="261" font-size="13" fill="#2C2C2A" font-weight="500">Email OTP</text>
+      <text x="32" y="276" font-size="11" fill="#888780">รหัส 6 หลัก · 60 วินาที</text>
+
+      <rect x="255" y="225" width="170" height="60" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="267" y="243" font-size="10" fill="#888780" font-weight="600">3b</text>
+      <text x="267" y="261" font-size="13" fill="#2C2C2A" font-weight="500">Apple Sign-In</text>
+      <text x="267" y="276" font-size="11" fill="#888780">native sheet · iOS only</text>
+
+      <rect x="490" y="225" width="170" height="60" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="502" y="243" font-size="10" fill="#888780" font-weight="600">3c</text>
+      <text x="502" y="261" font-size="13" fill="#2C2C2A" font-weight="500">Google Sign-In</text>
+      <text x="502" y="276" font-size="11" fill="#888780">in-app browser · OAuth</text>
+
+      <line x1="105" y1="285" x2="340" y2="320" stroke="#888780" stroke-width="1"/>
+      <line x1="340" y1="285" x2="340" y2="320" stroke="#888780" stroke-width="1"/>
+      <line x1="575" y1="285" x2="340" y2="320" stroke="#888780" stroke-width="1"/>
+
+      <rect x="200" y="325" width="280" height="80" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="212" y="343" font-size="10" fill="#888780" font-weight="600">STEP 4</text>
+      <text x="212" y="361" font-size="13" fill="#2C2C2A" font-weight="500">Profile setup</text>
+      <text x="212" y="377" font-size="11" fill="#888780">ชื่อ · เบอร์ · เลขใบประกอบ · skills</text>
+      <text x="212" y="391" font-size="11" fill="#888780">เขตที่สนใจ · ค่าตอบแทนขั้นต่ำ</text>
+      <line x1="340" y1="405" x2="340" y2="430" stroke="#888780" stroke-width="1.5" marker-end="url(#arr)"/>
+
+      <text x="270" y="425" font-size="10" fill="#888780" font-weight="600">role</text>
+      <line x1="340" y1="435" x2="180" y2="470" stroke="#888780" stroke-width="1"/>
+      <line x1="340" y1="435" x2="500" y2="470" stroke="#888780" stroke-width="1"/>
+
+      <rect x="80" y="470" width="200" height="80" rx="10" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+      <text x="92" y="488" font-size="10" fill="#0F6E56" font-weight="600">STEP 5a · เภสัชกร</text>
+      <text x="92" y="506" font-size="13" fill="#04342C" font-weight="500">อัปโหลดใบ ภ.</text>
+      <text x="92" y="522" font-size="11" fill="#0F6E56">รูปใบประกอบวิชาชีพ</text>
+      <text x="92" y="536" font-size="11" fill="#0F6E56">+ ID card (Phase 3b.2)</text>
+
+      <rect x="400" y="470" width="200" height="80" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+      <text x="412" y="488" font-size="10" fill="#3C3489" font-weight="600">STEP 5b · ร้านยา</text>
+      <text x="412" y="506" font-size="13" fill="#26215C" font-weight="500">อัปโหลดใบ ขย.1</text>
+      <text x="412" y="522" font-size="11" fill="#3C3489">รูปใบอนุญาตร้านยา</text>
+      <text x="412" y="536" font-size="11" fill="#3C3489">+ ID card (Phase 3b.2)</text>
+
+      <line x1="180" y1="550" x2="340" y2="590" stroke="#888780" stroke-width="1"/>
+      <line x1="500" y1="550" x2="340" y2="590" stroke="#888780" stroke-width="1"/>
+
+      <rect x="220" y="595" width="240" height="72" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+      <text x="232" y="613" font-size="10" fill="#854F0B" font-weight="600">STEP 6 · WAITING</text>
+      <text x="232" y="631" font-size="13" fill="#412402" font-weight="500">รอ admin ตรวจสอบ</text>
+      <text x="232" y="647" font-size="11" fill="#854F0B">~24 ชม. · push เมื่อเสร็จ</text>
+      <text x="232" y="661" font-size="11" fill="#854F0B">ใช้แอพได้บางส่วน (browse)</text>
+
+      <text x="250" y="685" font-size="10" fill="#888780" font-weight="600">approved</text>
+      <text x="445" y="685" font-size="10" fill="#A32D2D" font-weight="600">rejected</text>
+      <line x1="340" y1="667" x2="280" y2="700" stroke="#888780" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="340" y1="667" x2="430" y2="700" stroke="#E24B4A" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+      <rect x="100" y="710" width="220" height="80" rx="10" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+      <text x="112" y="728" font-size="10" fill="#3B6D11" font-weight="600">STEP 7 · DONE</text>
+      <text x="112" y="746" font-size="13" fill="#173404" font-weight="500">Verified ✓</text>
+      <text x="112" y="762" font-size="11" fill="#3B6D11">verified badge ทุกที่</text>
+      <text x="112" y="776" font-size="11" fill="#3B6D11">apply/post งานได้เต็มที่</text>
+
+      <rect x="370" y="710" width="220" height="80" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+      <text x="382" y="728" font-size="10" fill="#A32D2D" font-weight="600">REJECTED</text>
+      <text x="382" y="746" font-size="13" fill="#501313" font-weight="500">แก้ไข + ส่งใหม่</text>
+      <text x="382" y="762" font-size="11" fill="#A32D2D">admin บอกเหตุผล</text>
+      <text x="382" y="776" font-size="11" fill="#A32D2D">(เช่น รูปไม่ชัด)</text>
+
+      <path d="M 590 750 Q 660 750 660 510 Q 660 470 600 470" fill="none" stroke="#E24B4A" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+
+      <g transform="translate(20, 830)">
+        <text x="0" y="0" font-size="10" fill="#888780" font-weight="600">LEGEND</text>
+        <rect x="0" y="10" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+        <text x="20" y="21" font-size="11" fill="#888780">neutral step</text>
+        <rect x="120" y="10" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+        <text x="140" y="21" font-size="11" fill="#888780">gate / waiting</text>
+        <rect x="240" y="10" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+        <text x="260" y="21" font-size="11" fill="#888780">pharmacist</text>
+        <rect x="350" y="10" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+        <text x="370" y="21" font-size="11" fill="#888780">pharmacy</text>
+        <rect x="450" y="10" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+        <text x="470" y="21" font-size="11" fill="#888780">verified</text>
+        <rect x="540" y="10" width="14" height="14" rx="3" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+        <text x="560" y="21" font-size="11" fill="#888780">rejected</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- FLOW 2: PHARMACY POSTS JOB -->
+<!-- =================================================================== -->
+<section id="flow2">
+  <div class="section-head">
+    <div class="num">FLOW 2 / 6 · PHARMACY (purple theme)</div>
+    <h2>Pharmacy posts job</h2>
+    <div class="desc">6 step จาก dashboard → form → applicants → confirm + escrow → matched → chat · ทุก mockup ตามโค้ดจริง (Phase 2-6 redesigned)</div>
+  </div>
+
+  <div class="signup-svg-wrap">
+    <svg viewBox="0 0 680 640" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+      <defs>
+        <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#888780"/>
+        </marker>
+      </defs>
+
+      <rect x="240" y="20" width="200" height="60" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="252" y="38" font-size="10" fill="#888780" font-weight="600">STEP 1</text>
+      <text x="252" y="56" font-size="13" fill="#2C2C2A" font-weight="500">Pharmacy Home</text>
+      <text x="252" y="71" font-size="11" fill="#888780">dashboard · stats · CTAs</text>
+      <line x1="340" y1="80" x2="340" y2="105" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+      <rect x="220" y="110" width="240" height="64" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+      <text x="232" y="128" font-size="10" fill="#3C3489" font-weight="600">STEP 2 · ACTION</text>
+      <text x="232" y="146" font-size="13" fill="#26215C" font-weight="500">Post job form</text>
+      <text x="232" y="162" font-size="11" fill="#3C3489">calendar · time slot · price chip</text>
+      <line x1="340" y1="174" x2="340" y2="200" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+      <rect x="220" y="205" width="240" height="64" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+      <text x="232" y="223" font-size="10" fill="#854F0B" font-weight="600">STEP 3 · WAITING</text>
+      <text x="232" y="241" font-size="13" fill="#412402" font-weight="500">รอผู้สมัคร + push notif</text>
+      <text x="232" y="257" font-size="11" fill="#854F0B">stat hilite · job card update</text>
+      <line x1="340" y1="269" x2="340" y2="295" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+      <rect x="220" y="300" width="240" height="80" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+      <text x="232" y="318" font-size="10" fill="#3C3489" font-weight="600">STEP 4 · REVIEW</text>
+      <text x="232" y="336" font-size="13" fill="#26215C" font-weight="500">Job detail + applicants</text>
+      <text x="232" y="352" font-size="11" fill="#3C3489">summary · AI rank · 3 buttons</text>
+      <text x="232" y="368" font-size="11" fill="#3C3489">(แชท · ดูข้อมูล · เลือก)</text>
+      <line x1="340" y1="380" x2="340" y2="405" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+      <rect x="200" y="410" width="280" height="80" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+      <text x="212" y="428" font-size="10" fill="#854F0B" font-weight="600">STEP 5 · GATE</text>
+      <text x="212" y="446" font-size="13" fill="#412402" font-weight="500">Confirm + escrow warning</text>
+      <text x="212" y="462" font-size="11" fill="#854F0B">"ระบบจะหัก ฿X จากบัญชี (escrow)"</text>
+      <text x="212" y="478" font-size="11" fill="#854F0B">→ acceptApplicant() · auto-reject อื่นๆ</text>
+      <line x1="340" y1="490" x2="340" y2="515" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+      <rect x="220" y="520" width="240" height="72" rx="10" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+      <text x="232" y="538" font-size="10" fill="#3B6D11" font-weight="600">STEP 6 · MATCHED ✓</text>
+      <text x="232" y="556" font-size="13" fill="#173404" font-weight="500">Chat opens + จภก.1 auto</text>
+      <text x="232" y="572" font-size="11" fill="#3B6D11">Phase 6c system message</text>
+      <text x="232" y="586" font-size="11" fill="#3B6D11">→ ปิดงาน · ให้คะแนน · escrow release</text>
+
+      <g transform="translate(20, 605)">
+        <rect x="0" y="0" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+        <text x="20" y="11" font-size="11" fill="#888780">neutral</text>
+        <rect x="80" y="0" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+        <text x="100" y="11" font-size="11" fill="#888780">action (pharmacy)</text>
+        <rect x="230" y="0" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+        <text x="250" y="11" font-size="11" fill="#888780">waiting / gate</text>
+        <rect x="360" y="0" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+        <text x="380" y="11" font-size="11" fill="#888780">success</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>22:31</span><span>5G</span></div>
+      <div class="screen">
+        <div class="greet"><div><div class="hi">ยินดีต้อนรับ 👋</div><div class="name">ร้านยาสุขใจ</div></div><div class="bell">🔔</div></div>
+        <div class="stats">
+          <div class="stat s-p"><div class="v">2</div><div class="l">งานเปิดรับ</div></div>
+          <div class="stat s-t"><div class="v">3</div><div class="l">ผู้สมัครใหม่</div></div>
+          <div class="stat s-a"><div class="v">14</div><div class="l">งานสำเร็จ</div></div>
+          <div class="stat s-r"><div class="v">4.8</div><div class="l">คะแนนร้าน</div></div>
+        </div>
+        <div class="cta-row">
+          <div class="cta-p"><div class="b">📝 โพสต์งาน</div><div class="s">งานชั่วคราว/ประจำ</div></div>
+          <div class="cta-s"><div class="b">🔍 ค้นหาเภสัช</div><div class="s">เภสัชเปิดรับ</div></div>
+        </div>
+        <div class="sec"><div class="ti">งานเปิดรับ</div><div class="lk">จัดการ ›</div></div>
+        <div class="job-card">
+          <div class="top">
+            <div><div class="ti" style="font-size:9px;font-weight:600">เภสัชกรกะเช้า</div><div class="mt">08:00–12:00 · ฿1,600</div></div>
+            <span class="pill pill-open">เปิดรับ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num purple">STEP 1</div>
+      <div class="step-title">Pharmacy Home</div>
+      <div class="step-body">Greeting + bell · stats 2x2 (4 tinted colors) · 2 CTA grid: <code>โพสต์งาน</code> (purple) + <code>ค้นหาเภสัช</code> (outline) · งานเปิดรับ section</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 2 -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>22:32</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">ลงประกาศหางาน</span><span></span></div>
+        <div class="chips" style="margin-top:1px">
+          <span class="ch on-purple" style="font-size:7px;padding:3px 7px">1 วัน</span>
+          <span class="ch" style="font-size:7px;padding:3px 7px">ช่วงวัน</span>
+        </div>
+        <div class="cal">
+          <div class="mo">พฤษภาคม 2026</div>
+          <div class="days">
+            <div class="dn">อา</div><div class="dn">จ</div><div class="dn">อ</div><div class="dn">พ</div><div class="dn">พฤ</div><div class="dn">ศ</div><div class="dn">ส</div>
+            <div class="d disabled">23</div><div class="d disabled">24</div><div class="d on">25</div><div class="d">26</div><div class="d">27</div><div class="d">28</div><div class="d">29</div>
+            <div class="d">30</div><div class="d">31</div><div class="d">1</div><div class="d">2</div><div class="d">3</div><div class="d">4</div><div class="d">5</div>
+          </div>
+        </div>
+        <div class="section-mini">ช่วงเวลา</div>
+        <div class="chips"><span class="ch on-purple">เช้า</span><span class="ch">บ่าย</span><span class="ch">เย็น</span><span class="ch">เต็มวัน</span></div>
+        <div class="section-mini">ค่าตอบแทน/ชม.</div>
+        <div class="chips"><span class="ch">350</span><span class="ch on-purple">400</span><span class="ch">450</span><span class="ch">500</span><span class="ch">600</span></div>
+        <div class="cta-p" style="margin-top:auto"><div class="b">ลงประกาศ</div></div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num purple">STEP 2</div>
+      <div class="step-title">Post job form</div>
+      <div class="step-body">Toggle <code>1 วัน / ช่วงวัน</code> · calendar 6 เดือนล่วงหน้า · time slot 5 preset · price chip 5 preset · custom เลือกได้</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 3 -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>22:50</span><span>5G</span></div>
+      <div class="screen">
+        <div class="greet"><div><div class="hi">ยินดีต้อนรับ 👋</div><div class="name">ร้านยาสุขใจ</div></div><div class="bell" style="background:#FAEEDA">🔔</div></div>
+        <div class="stats">
+          <div class="stat s-p"><div class="v">3</div><div class="l">งานเปิดรับ</div></div>
+          <div class="stat s-t" style="border:1px solid #1D9E75"><div class="v">2</div><div class="l">ผู้สมัครใหม่</div></div>
+          <div class="stat s-a"><div class="v">14</div><div class="l">งานสำเร็จ</div></div>
+          <div class="stat s-r"><div class="v">4.8</div><div class="l">คะแนนร้าน</div></div>
+        </div>
+        <div style="background:#E1F5EE;border:1px solid #1D9E75;border-radius:10px;padding:7px;display:flex;align-items:center;gap:6px">
+          <span style="font-size:14px">📬</span>
+          <div style="flex:1">
+            <div style="font-size:9px;font-weight:600;color:#04342C">มีคนสมัครงาน!</div>
+            <div style="font-size:7px;color:#0F6E56">2 เภสัชกรสมัครงานกะเช้า</div>
+          </div>
+        </div>
+        <div class="sec"><div class="ti">งานเปิดรับ</div></div>
+        <div class="job-card">
+          <div class="top">
+            <div><div class="ti" style="font-size:9px;font-weight:600">เภสัชกรกะเช้า · พรุ่งนี้</div><div class="mt">08:00–12:00 · ฿1,600 · 2 ผู้สมัคร</div></div>
+            <span class="pill pill-open">เปิดรับ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num purple">STEP 3 · APPLICANTS IN</div>
+      <div class="step-title">Push notif · home update</div>
+      <div class="step-body">Push notification "มีคนสมัครงาน" · stats card "ผู้สมัครใหม่" hilite · job card อัปเดต applicant count · แตะเข้า job detail</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 4 -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>22:51</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">รายละเอียดงาน</span><span class="l">⋯</span></div>
+        <div class="summary">
+          <div class="ti">เภสัชกรกะเช้า</div>
+          <div class="ln">📅 พรุ่งนี้ · 25 พ.ค. 2026</div>
+          <div class="ln">🕐 08:00–12:00</div>
+          <div class="ln">💵 ฿1,600 (฿400/ชม.)</div>
+        </div>
+        <div class="stats3">
+          <div class="stat3"><div class="v" style="color:#26215C">2</div><div class="l">สมัครทั้งหมด</div></div>
+          <div class="stat3"><div class="v" style="color:#BA7517">1</div><div class="l">AI แนะนำ</div></div>
+          <div class="stat3"><div class="v" style="color:#3B6D11">1</div><div class="l">วันเหลือ</div></div>
+        </div>
+        <div class="tabs">
+          <div class="tab on">✨ AI แนะนำ (1)</div>
+          <div class="tab">ทั้งหมด (2)</div>
+        </div>
+        <div class="app-card ai">
+          <div class="rank gold">#1</div>
+          <div class="app-top">
+            <div class="avatar">ส</div>
+            <div class="app-info">
+              <div class="nm">สมศักดิ์ ใจดี</div>
+              <div class="me">⭐ 4.8 · 12 งาน · 5 ปี</div>
+              <div class="li">ภ.12345 · ✓ ตรวจสอบแล้ว</div>
+            </div>
+            <div class="score-bx"><div class="n">92</div><div class="l">AI</div></div>
+          </div>
+          <div class="app-actions">
+            <div class="b-ghost">💬 แชท</div>
+            <div class="b-ghost">ดูข้อมูล</div>
+            <div class="b-pri-purple">เลือก ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num purple">STEP 4 · JOB DETAIL</div>
+      <div class="step-title">Summary + stats + tabs + applicants</div>
+      <div class="step-body">Top: summary (วัน/เวลา/ราคา) · stats row 3: <code>สมัครทั้งหมด · AI แนะนำ · วันเหลือ</code> · tabs <code>AI แนะนำ / ทั้งหมด</code> · applicant card มี rank badge · 3 ปุ่ม: <code>แชท · ดูข้อมูล · เลือก</code></div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 5 -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>22:51</span><span>5G</span></div>
+      <div class="screen" style="padding:0;background:transparent">
+        <div class="alert-bg">
+          <div class="alert-card">
+            <div class="alert-title">ยืนยันเลือกผู้สมัคร</div>
+            <div class="alert-body"><b>สมศักดิ์ ใจดี</b><br>งาน: เภสัชกรกะเช้า<br>ค่าจ้าง: ฿1,600</div>
+            <div class="alert-warn">⚠ ระบบจะหัก ฿1,600 จากบัญชี<br>(escrow) ส่งให้เมื่องานเสร็จ</div>
+            <div class="alert-btns">
+              <div class="al-cancel">ยกเลิก</div>
+              <div class="al-ok-purple">ยืนยัน</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num purple">STEP 5 · CONFIRM</div>
+      <div class="step-title">Native Alert · escrow warning</div>
+      <div class="step-body">กด "เลือก" → Alert มี escrow warning · กดยืนยัน → <code>acceptApplicant()</code> → success alert "✓ จับคู่สำเร็จ · ระบบ hold เงินไว้จนงานเสร็จ" → router.back()</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 6 -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>22:52</span><span>5G</span></div>
+      <div class="screen">
+        <div class="chat-head">
+          <span class="l">‹</span>
+          <div class="av-teal">ส</div>
+          <div><div class="n">สมศักดิ์ ใจดี</div></div>
+        </div>
+        <div class="sys-pill">✓ ร้านยาได้รับใบสมัครของคุณ · งานเป็นของคุณแล้ว</div>
+        <div class="bub-teal-them">สวัสดีค่ะ พรุ่งนี้เจอกัน 8:00 นะคะ</div>
+        <div class="bub-purple-mine">ขอบคุณค่ะ เดี๋ยวจะถึงก่อน 7:45 นะคะ</div>
+        <div class="bub-teal-them" style="padding:3px">
+          <div style="width:80px;height:50px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px">📍</div>
+        </div>
+        <div class="sys-pill-amber">🎉 ปิดงานเรียบร้อย · ขอบคุณที่ทำงานกับเรา</div>
+        <div class="compose">
+          <div class="plus">+</div>
+          <div class="in">พิมพ์ข้อความ...</div>
+          <div class="sd-purple">↑</div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num purple">STEP 6 · CHAT (Phase 6)</div>
+      <div class="step-title">Auto-open · system pill</div>
+      <div class="step-body">Phase 6c trigger: system message "✓ ร้านยาได้รับใบสมัครของคุณ" · purple bubble = mine (pharmacy) · teal soft = theirs (pharmacist) · + button ส่งรูปได้ · ปิดงาน → จภก.1 auto-generate</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- FLOW 3: PHARMACIST APPLIES -->
+<!-- =================================================================== -->
+<section id="flow3">
+  <div class="section-head">
+    <div class="num">FLOW 3 / 6 · PHARMACIST (teal theme)</div>
+    <h2>Pharmacist applies for a job</h2>
+    <div class="desc">ค้นหางาน · ดู AI match score · สมัคร (confirm modal) · รอ pharmacy ตัดสินใจ · matched (chat opens) หรือ rejected (notification + suggestion งานอื่น)</div>
+  </div>
+
+  <div class="signup-svg-wrap">
+    <svg viewBox="0 0 680 770" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+      <defs>
+        <marker id="arr-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#888780"/>
+        </marker>
+        <marker id="arr-r2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#E24B4A"/>
+        </marker>
+      </defs>
+
+      <rect x="240" y="20" width="200" height="60" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="252" y="38" font-size="10" fill="#888780" font-weight="600">STEP 1</text>
+      <text x="252" y="56" font-size="13" fill="#2C2C2A" font-weight="500">Pharmacist Home</text>
+      <text x="252" y="71" font-size="11" fill="#888780">feed · availability toggle</text>
+      <line x1="340" y1="80" x2="340" y2="105" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-t)"/>
+
+      <rect x="220" y="110" width="240" height="64" rx="10" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+      <text x="232" y="128" font-size="10" fill="#0F6E56" font-weight="600">STEP 2 · ACTION</text>
+      <text x="232" y="146" font-size="13" fill="#04342C" font-weight="500">Job detail + AI score</text>
+      <text x="232" y="162" font-size="11" fill="#0F6E56">match score · ทักษะที่ต้องการ</text>
+      <line x1="340" y1="174" x2="340" y2="200" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-t)"/>
+
+      <rect x="220" y="205" width="240" height="64" rx="10" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+      <text x="232" y="223" font-size="10" fill="#0F6E56" font-weight="600">STEP 3 · CONFIRM</text>
+      <text x="232" y="241" font-size="13" fill="#04342C" font-weight="500">Modal ยืนยันสมัครงาน</text>
+      <text x="232" y="257" font-size="11" fill="#0F6E56">กัน accidental tap</text>
+      <line x1="340" y1="269" x2="340" y2="295" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-t)"/>
+
+      <rect x="220" y="300" width="240" height="72" rx="10" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+      <text x="232" y="318" font-size="10" fill="#3B6D11" font-weight="600">STEP 4 · SUCCESS</text>
+      <text x="232" y="336" font-size="13" fill="#173404" font-weight="500">"สมัครงานสำเร็จ ✓"</text>
+      <text x="232" y="352" font-size="11" fill="#3B6D11">AI score · 24 ชม. timeline</text>
+      <text x="232" y="366" font-size="11" fill="#3B6D11">ปุ่ม disabled "คุณสมัครงานนี้แล้ว"</text>
+      <line x1="340" y1="372" x2="340" y2="397" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-t)"/>
+
+      <rect x="220" y="402" width="240" height="72" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+      <text x="232" y="420" font-size="10" fill="#854F0B" font-weight="600">STEP 5 · WAITING</text>
+      <text x="232" y="438" font-size="13" fill="#412402" font-weight="500">รอ pharmacy ตัดสินใจ</text>
+      <text x="232" y="454" font-size="11" fill="#854F0B">งานที่สมัคร pinned บนสุด</text>
+      <text x="232" y="468" font-size="11" fill="#854F0B">สมัครงานอื่นต่อได้</text>
+
+      <text x="245" y="490" font-size="10" fill="#3B6D11" font-weight="600">matched</text>
+      <text x="450" y="490" font-size="10" fill="#A32D2D" font-weight="600">rejected</text>
+      <line x1="340" y1="474" x2="280" y2="510" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-t)"/>
+      <line x1="340" y1="474" x2="430" y2="510" stroke="#E24B4A" stroke-width="1.5" marker-end="url(#arr-r2)"/>
+
+      <rect x="80" y="520" width="220" height="100" rx="10" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+      <text x="92" y="538" font-size="10" fill="#3B6D11" font-weight="600">STEP 6a · MATCHED ✓</text>
+      <text x="92" y="556" font-size="13" fill="#173404" font-weight="500">Chat opens (Phase 6c)</text>
+      <text x="92" y="572" font-size="11" fill="#3B6D11">"งานของฉัน" ใน home</text>
+      <text x="92" y="588" font-size="11" fill="#3B6D11">system message + push</text>
+      <text x="92" y="604" font-size="11" fill="#3B6D11">→ ทำงาน · ปิดงาน · ให้คะแนน</text>
+
+      <rect x="370" y="520" width="220" height="100" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+      <text x="382" y="538" font-size="10" fill="#A32D2D" font-weight="600">STEP 6b · REJECTED</text>
+      <text x="382" y="556" font-size="13" fill="#501313" font-weight="500">ใบสมัครไม่ผ่าน</text>
+      <text x="382" y="572" font-size="11" fill="#A32D2D">push "ร้านเลือกคนอื่น" (Bug A)</text>
+      <text x="382" y="588" font-size="11" fill="#A32D2D">ไม่มีแชท shortcut</text>
+      <text x="382" y="604" font-size="11" fill="#A32D2D">→ แนะนำงานอื่น</text>
+
+      <path d="M 590 580 Q 660 580 660 280 Q 660 145 460 145" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-t)"/>
+      <text x="610" y="380" font-size="10" fill="#888780" font-weight="500">สมัครงานใหม่</text>
+
+      <g transform="translate(20, 645)">
+        <rect x="0" y="0" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+        <text x="20" y="11" font-size="11" fill="#888780">neutral</text>
+        <rect x="80" y="0" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+        <text x="100" y="11" font-size="11" fill="#888780">action (pharmacist)</text>
+        <rect x="230" y="0" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+        <text x="250" y="11" font-size="11" fill="#888780">waiting</text>
+        <rect x="320" y="0" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+        <text x="340" y="11" font-size="11" fill="#888780">success</text>
+        <rect x="410" y="0" width="14" height="14" rx="3" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+        <text x="430" y="11" font-size="11" fill="#888780">rejected</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>09:15</span><span>5G</span></div>
+      <div class="screen">
+        <div class="greet"><div><div class="hi">ยินดีต้อนรับ 👋</div><div class="name">ภญ.สมศักดิ์</div></div><div class="bell">🔔</div></div>
+        <div class="avail">
+          <div><div class="l">เปิดรับงาน</div><div class="s">ร้านเห็นคุณใน "ค้นหาเภสัช"</div></div>
+          <div class="toggle"></div>
+        </div>
+        <div class="search">🔍 ค้นหาร้านยา หรือพื้นที่</div>
+        <div class="chips-h">
+          <span class="ch on-teal">ทั้งหมด</span>
+          <span class="ch">วันนี้</span>
+          <span class="ch">7 วัน</span>
+          <span class="ch">ด่วน</span>
+          <span class="ch">≥400</span>
+        </div>
+        <div class="job-card">
+          <div class="top">
+            <div class="info">
+              <div class="ph">ร้านยาสุขใจ</div>
+              <div class="ti">เภสัชกรกะเช้า</div>
+              <div class="mt">📅 พรุ่งนี้ · 🕐 08:00–12:00</div>
+              <div class="mt">📍 บางนา · 2.3 กม.</div>
+            </div>
+            <div><div class="price">฿1,600</div><div class="ppl">฿400/ชม.</div></div>
+          </div>
+        </div>
+        <div class="job-card">
+          <div class="top">
+            <div class="info">
+              <div class="ph">ร้านยาเฮลธ์</div>
+              <div class="ti">บ่าย · ด่วน ⚡</div>
+              <div class="mt">📅 27 พ.ค. · ฿450/ชม.</div>
+            </div>
+            <div class="price">฿2,250</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num teal">STEP 1 · PHARMACIST HOME</div>
+      <div class="step-title">Job feed + availability toggle</div>
+      <div class="step-body">Greeting + bell · <code>AvailabilityCard</code> "เปิดรับงาน" toggle (Phase 2a · เปิด=ร้านเห็นคุณ) · search + chip filter (วันนี้/7วัน/ด่วน/fulltime/parttime/≥400) · job feed sort by date</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 2 -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>09:16</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">รายละเอียดงาน</span><span class="l">⋯</span></div>
+        <div class="hero">
+          <div class="pn">ร้านยาสุขใจ ✓ verified</div>
+          <div class="lo">📍 บางนา · 2.3 กม.</div>
+          <div class="pr">฿1,600</div>
+          <div class="pr-sub">฿400/ชม. · 4 ชั่วโมง</div>
+        </div>
+        <div class="info-row">📅 <span>พรุ่งนี้ · 25 พ.ค. 2026</span></div>
+        <div class="info-row">🕐 <span>08:00 – 12:00 น.</span></div>
+        <div class="info-row">⭐ <span>คะแนนร้าน 4.8 (24 รีวิว)</span></div>
+        <div class="match-bx">
+          <div class="l">💯 AI Match Score</div>
+          <div class="n">92%</div>
+        </div>
+        <div style="font-size:8px;font-weight:600;color:#2C2C2A">ทักษะที่ร้านต้องการ</div>
+        <div class="chips">
+          <span class="ch on-teal">ขย.1</span>
+          <span class="ch">วัคซีน</span>
+          <span class="ch">ให้คำปรึกษา</span>
+        </div>
+        <div class="b-apply">สมัครงานนี้</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num teal">STEP 2 · JOB DETAIL</div>
+      <div class="step-title">ดูรายละเอียด · AI score</div>
+      <div class="step-body">Hero card: ชื่อร้าน + verified + ระยะทาง + ราคาตัวใหญ่ · <code>AI Match Score</code> เด่น (จาก skill + ระยะทาง + price) · ทักษะที่ร้านต้องการ · ปุ่ม "สมัครงานนี้" เด่น</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 3 -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>09:16</span><span>5G</span></div>
+      <div class="screen" style="padding:0;background:transparent">
+        <div class="alert-bg">
+          <div class="alert-card center">
+            <div class="alert-icon">✓</div>
+            <div class="alert-title">ยืนยันสมัครงาน</div>
+            <div class="alert-body"><b>ร้านยาสุขใจ</b><br>พรุ่งนี้ · 08:00 – 12:00<br><span class="alert-price">฿1,600</span></div>
+            <div class="alert-btns">
+              <div class="al-cancel">ยกเลิก</div>
+              <div class="al-ok-teal">ยืนยัน</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num teal">STEP 3 · CONFIRM</div>
+      <div class="step-title">Modal ยืนยันก่อนส่งใบสมัคร</div>
+      <div class="step-body">Modal กลางจอ: ✓ icon + "ยืนยันสมัครงาน" + ชื่อร้าน + วัน-เวลา + ราคา · 2 ปุ่ม: ยกเลิก / ยืนยัน · ป้องกัน accidental tap</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 4 -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>09:17</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">รายละเอียดงาน</span><span class="l">⋯</span></div>
+        <div class="success-bx">
+          <div class="ic">✓</div>
+          <div class="t">สมัครงานสำเร็จ</div>
+          <div class="b">คุณสมัครงานที่ <b>ร้านยาสุขใจ</b><br>ร้านจะพิจารณาและตอบกลับใน 24 ชม.</div>
+          <div class="ai"><div class="l">AI Match Score</div><div class="n">92/100</div></div>
+        </div>
+        <div class="hero" style="opacity:0.6">
+          <div class="pn">ร้านยาสุขใจ</div>
+          <div class="pr" style="font-size:14px">฿1,600</div>
+        </div>
+        <div class="b-applied-state">⏳ รอพิจารณา · คุณสมัครงานนี้แล้ว</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num teal">STEP 4 · SUCCESS</div>
+      <div class="step-title">"สมัครงานสำเร็จ" + AI score</div>
+      <div class="step-body">Alert: <code>"สมัครงานสำเร็จ ✓"</code> · บอก AI score · บอก "24 ชม." timeline · ปุ่มเปลี่ยนเป็น "⏳ คุณสมัครงานนี้แล้ว" (disabled)</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 5 -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>11:30</span><span>5G</span></div>
+      <div class="screen">
+        <div class="greet"><div><div class="hi">ยินดีต้อนรับ 👋</div><div class="name">ภญ.สมศักดิ์</div></div><div class="bell">🔔</div></div>
+        <div class="sec">
+          <span style="font-size:11px;color:#854F0B">⏳</span>
+          <div class="ti" style="color:#412402">งานที่สมัครรอตอบ</div>
+          <div class="ct" style="background:#BA7517">1</div>
+        </div>
+        <div class="job-card applied">
+          <div class="top">
+            <div class="info">
+              <div class="ph">ร้านยาสุขใจ</div>
+              <div class="ti">เภสัชกรกะเช้า</div>
+              <div class="mt">📅 พรุ่งนี้ · 08:00–12:00</div>
+            </div>
+            <div>
+              <div class="price" style="color:#854F0B">฿1,600</div>
+              <span class="pill pill-applied">รอพิจารณา</span>
+            </div>
+          </div>
+        </div>
+        <div class="search">🔍 ค้นหางานอื่น</div>
+        <div class="chips-h">
+          <span class="ch on-teal">ทั้งหมด</span><span class="ch">วันนี้</span><span class="ch">7 วัน</span>
+        </div>
+        <div class="job-card" style="opacity:0.7">
+          <div class="top">
+            <div class="info">
+              <div class="ph">ร้านยาเฮลธ์</div>
+              <div class="ti">บ่าย · ด่วน ⚡</div>
+            </div>
+            <div class="price">฿2,250</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num teal">STEP 5 · WAITING</div>
+      <div class="step-title">งานที่สมัคร pinned ขึ้นบน</div>
+      <div class="step-body">หลัง apply: home auto-sort งานที่สมัครขึ้นบนสุด (amber border + "รอพิจารณา" pill) · สมัครงานอื่นต่อได้พร้อมกัน · รอ pharmacy decision (24 ชม. SLA)</div>
+    </div>
+  </div>
+  <div class="branch"><span>↓ matched</span><span>↓ rejected</span></div>
+
+  <!-- STEP 6a -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>14:22</span><span>5G</span></div>
+      <div class="screen">
+        <div class="chat-head">
+          <span class="l">‹</span>
+          <div class="av-purple">ร</div>
+          <div><div class="n">ร้านยาสุขใจ</div></div>
+        </div>
+        <div class="sys-pill">✓ ร้านยาเลือกคุณ · งานเป็นของคุณแล้ว</div>
+        <div class="bub-purple-them">สวัสดีค่ะ พรุ่งนี้เจอกัน 8:00 นะคะ</div>
+        <div class="bub-teal-mine">ขอบคุณค่ะ จะไปก่อน 7:45 ค่ะ</div>
+        <div class="bub-purple-them" style="padding:3px">
+          <div style="width:80px;height:50px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px">📍</div>
+        </div>
+        <div class="compose">
+          <div class="plus">+</div>
+          <div class="in">พิมพ์ข้อความ...</div>
+          <div class="sd-teal">↑</div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num teal">STEP 6a · MATCHED ✓</div>
+      <div class="step-title">Push notif + chat opens</div>
+      <div class="step-body">Push: "ร้านยาสุขใจ เลือกคุณสำหรับงาน..." · home แสดง "งานของฉัน" section · chat auto-create + system message (Phase 6c) · teal bubble = mine (pharmacist) · purple soft = theirs (pharmacy)</div>
+    </div>
+  </div>
+
+  <!-- STEP 6b -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>14:22</span><span>5G</span></div>
+      <div class="screen">
+        <div class="greet"><div><div class="hi">ยินดีต้อนรับ 👋</div><div class="name">ภญ.สมศักดิ์</div></div><div class="bell" style="background:#FCEBEB">🔔</div></div>
+        <div style="background:#FCEBEB;border:1px solid #E24B4A;border-radius:10px;padding:8px;display:flex;align-items:center;gap:6px">
+          <span style="font-size:14px">📭</span>
+          <div style="flex:1">
+            <div style="font-size:9px;font-weight:600;color:#501313">ใบสมัครไม่ผ่านการพิจารณา</div>
+            <div style="font-size:7px;color:#A32D2D;margin-top:1px">ร้านยาสุขใจ เลือกเภสัชกรอื่น<br>สำหรับงาน "เภสัชกรกะเช้า"</div>
+          </div>
+        </div>
+        <div class="sec"><div class="ti" style="color:#5F5E5A">งานอื่นๆ ที่คุณอาจสนใจ</div></div>
+        <div class="job-card">
+          <div class="top">
+            <div class="info">
+              <div class="ph">ร้านยาเฮลธ์</div>
+              <div class="ti">บ่าย · 27 พ.ค.</div>
+              <div class="mt">📍 บางนา · 1.8 กม. · ฿450/ชม.</div>
+            </div>
+            <div class="price">฿2,250</div>
+          </div>
+        </div>
+        <div class="job-card">
+          <div class="top">
+            <div class="info">
+              <div class="ph">ร้านยาเดอะฟาร์ม</div>
+              <div class="ti">เช้า · 28 พ.ค.</div>
+            </div>
+            <div class="price">฿1,800</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num teal">STEP 6b · REJECTED</div>
+      <div class="step-title">Notification + suggestion</div>
+      <div class="step-body">Push (Bug A wording): "ใบสมัครไม่ผ่านการพิจารณา · ร้านยาสุขใจ เลือกเภสัชกรอื่นสำหรับงาน..." · ไม่มีปุ่มแชท shortcut · home แนะนำงานอื่นที่คล้ายกันแทน · กลับมาสมัครได้</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- FLOW 4: MATCH REQUEST + COUNTER OFFER -->
+<!-- =================================================================== -->
+<section id="flow4">
+  <div class="section-head">
+    <div class="num">FLOW 4 / 6 · BIDIRECTIONAL (purple ↔ teal)</div>
+    <h2>Match request + Counter offer</h2>
+    <div class="desc">Pharmacy ค้นเภสัชกรเปิดรับงาน · ส่ง direct offer · เภสัชกร Accept/Counter/Decline · ถ้า Counter → pharmacy review chain → Accept/Counter back/Decline · loop จนกว่าจะ accept → auto-create job + chat · มี expiry (24-48 ชม.)</div>
+  </div>
+
+  <div class="signup-svg-wrap">
+    <svg viewBox="0 0 680 820" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+      <defs>
+        <marker id="arr-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#888780"/>
+        </marker>
+        <marker id="arr-4r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#E24B4A"/>
+        </marker>
+        <marker id="arr-4loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#BA7517"/>
+        </marker>
+      </defs>
+
+      <rect x="240" y="20" width="200" height="60" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+      <text x="252" y="38" font-size="10" fill="#3C3489" font-weight="600">STEP 1 · PHARMACY</text>
+      <text x="252" y="56" font-size="13" fill="#26215C" font-weight="500">ค้นหาเภสัช (open-to-work)</text>
+      <text x="252" y="71" font-size="11" fill="#3C3489">filter: วัน · เวลา · จังหวัด</text>
+      <line x1="340" y1="80" x2="340" y2="105" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-4)"/>
+
+      <rect x="220" y="110" width="240" height="64" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+      <text x="232" y="128" font-size="10" fill="#3C3489" font-weight="600">STEP 2 · PHARMACY</text>
+      <text x="232" y="146" font-size="13" fill="#26215C" font-weight="500">ส่ง match request</text>
+      <text x="232" y="162" font-size="11" fill="#3C3489">pre-fill date/time + rate + msg</text>
+      <line x1="340" y1="174" x2="340" y2="200" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-4)"/>
+
+      <rect x="220" y="205" width="240" height="64" rx="10" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+      <text x="232" y="223" font-size="10" fill="#0F6E56" font-weight="600">STEP 3 · PHARMACIST</text>
+      <text x="232" y="241" font-size="13" fill="#04342C" font-weight="500">ได้รับ + เปิด match request</text>
+      <text x="232" y="257" font-size="11" fill="#0F6E56">push notif · inbox card · expiry timer</text>
+
+      <text x="120" y="295" font-size="10" fill="#3B6D11" font-weight="600">Accept</text>
+      <text x="320" y="295" font-size="10" fill="#BA7517" font-weight="600">Counter</text>
+      <text x="540" y="295" font-size="10" fill="#A32D2D" font-weight="600">Decline</text>
+      <line x1="340" y1="269" x2="155" y2="305" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-4)"/>
+      <line x1="340" y1="269" x2="340" y2="305" stroke="#BA7517" stroke-width="1.5" marker-end="url(#arr-4loop)"/>
+      <line x1="340" y1="269" x2="555" y2="305" stroke="#E24B4A" stroke-width="1.5" marker-end="url(#arr-4r)"/>
+
+      <rect x="40" y="310" width="220" height="80" rx="10" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+      <text x="52" y="328" font-size="10" fill="#3B6D11" font-weight="600">DONE · ACCEPTED ✓</text>
+      <text x="52" y="346" font-size="13" fill="#173404" font-weight="500">Auto-create job + chat</text>
+      <text x="52" y="362" font-size="11" fill="#3B6D11">jobs.status = matched</text>
+      <text x="52" y="378" font-size="11" fill="#3B6D11">Phase 6c system message</text>
+
+      <rect x="220" y="310" width="240" height="80" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+      <text x="232" y="328" font-size="10" fill="#854F0B" font-weight="600">STEP 4a · COUNTER</text>
+      <text x="232" y="346" font-size="13" fill="#412402" font-weight="500">แก้ rate/time/date</text>
+      <text x="232" y="362" font-size="11" fill="#854F0B">status = countered</text>
+      <text x="232" y="378" font-size="11" fill="#854F0B">parent_id = original (chain)</text>
+
+      <rect x="470" y="310" width="180" height="80" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+      <text x="482" y="328" font-size="10" fill="#A32D2D" font-weight="600">DONE · DECLINED</text>
+      <text x="482" y="346" font-size="13" fill="#501313" font-weight="500">จบ flow</text>
+      <text x="482" y="362" font-size="11" fill="#A32D2D">push แจ้ง pharmacy</text>
+      <text x="482" y="378" font-size="11" fill="#A32D2D">เริ่มใหม่ได้</text>
+
+      <line x1="340" y1="390" x2="340" y2="415" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-4)"/>
+
+      <rect x="220" y="420" width="240" height="64" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+      <text x="232" y="438" font-size="10" fill="#3C3489" font-weight="600">STEP 5 · PHARMACY</text>
+      <text x="232" y="456" font-size="13" fill="#26215C" font-weight="500">รับ push counter · เปิด chain</text>
+      <text x="232" y="472" font-size="11" fill="#3C3489">เห็นประวัติทุกรอบ · เปรียบเทียบราคา</text>
+
+      <text x="120" y="510" font-size="10" fill="#3B6D11" font-weight="600">Accept</text>
+      <text x="305" y="510" font-size="10" fill="#BA7517" font-weight="600">Counter back</text>
+      <text x="540" y="510" font-size="10" fill="#A32D2D" font-weight="600">Decline</text>
+      <line x1="340" y1="484" x2="155" y2="520" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-4)"/>
+      <line x1="340" y1="484" x2="340" y2="520" stroke="#BA7517" stroke-width="1.5" marker-end="url(#arr-4loop)"/>
+      <line x1="340" y1="484" x2="555" y2="520" stroke="#E24B4A" stroke-width="1.5" marker-end="url(#arr-4r)"/>
+
+      <rect x="40" y="525" width="220" height="60" rx="10" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+      <text x="52" y="543" font-size="10" fill="#3B6D11" font-weight="600">DONE · ACCEPTED ✓</text>
+      <text x="52" y="561" font-size="13" fill="#173404" font-weight="500">Auto-create job + chat</text>
+      <text x="52" y="577" font-size="11" fill="#3B6D11">(same as left branch above)</text>
+
+      <rect x="220" y="525" width="240" height="60" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+      <text x="232" y="543" font-size="10" fill="#854F0B" font-weight="600">LOOP · COUNTER BACK</text>
+      <text x="232" y="561" font-size="13" fill="#412402" font-weight="500">ส่งกลับให้ pharmacist</text>
+      <text x="232" y="577" font-size="11" fill="#854F0B">→ กลับไป STEP 3 (loop)</text>
+
+      <rect x="470" y="525" width="180" height="60" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+      <text x="482" y="543" font-size="10" fill="#A32D2D" font-weight="600">DONE · DECLINED</text>
+      <text x="482" y="561" font-size="13" fill="#501313" font-weight="500">จบ flow</text>
+      <text x="482" y="577" font-size="11" fill="#A32D2D">push เภสัชกรว่าปฏิเสธ</text>
+
+      <path d="M 460 555 Q 580 555 580 240 Q 580 205 460 215" fill="none" stroke="#BA7517" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-4loop)"/>
+      <text x="495" y="395" font-size="10" fill="#BA7517" font-weight="500">loop counter</text>
+
+      <g transform="translate(20, 615)">
+        <text x="0" y="0" font-size="10" fill="#888780" font-weight="600">EXPIRY</text>
+        <rect x="0" y="10" width="650" height="46" rx="8" fill="#FCEBEB" stroke="#E24B4A" stroke-width="0.5"/>
+        <text x="14" y="28" font-size="11" fill="#A32D2D" font-weight="600">⏱ ทุก match request มี expiry 24-48 ชม.</text>
+        <text x="14" y="44" font-size="11" fill="#A32D2D">ถ้าฝ่ายตรงข้ามไม่ตอบในเวลา · status auto = expired · ไม่ใช้ slot · เริ่มใหม่ได้</text>
+      </g>
+
+      <g transform="translate(20, 685)">
+        <rect x="0" y="0" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+        <text x="20" y="11" font-size="11" fill="#888780">pharmacy action</text>
+        <rect x="130" y="0" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+        <text x="150" y="11" font-size="11" fill="#888780">pharmacist action</text>
+        <rect x="270" y="0" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+        <text x="290" y="11" font-size="11" fill="#888780">counter (loop)</text>
+        <rect x="390" y="0" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+        <text x="410" y="11" font-size="11" fill="#888780">done · accepted</text>
+        <rect x="510" y="0" width="14" height="14" rx="3" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+        <text x="530" y="11" font-size="11" fill="#888780">done · declined</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- STEP 1: Find pharmacist (pharmacy) -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>10:20</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">ค้นหาเภสัช</span><span class="l">⋯</span></div>
+        <div class="chips" style="margin-top:1px">
+          <span class="ch on-purple" style="font-size:7px;padding:3px 7px">📅 พรุ่งนี้</span>
+          <span class="ch" style="font-size:7px;padding:3px 7px">🕐 09–18</span>
+        </div>
+        <div class="chips">
+          <span class="ch on-purple" style="font-size:7px;padding:3px 7px">📍 กรุงเทพ</span>
+        </div>
+        <div style="font-size:9px;color:#888780;margin-top:2px">3 เภสัช เปิดรับงานช่วงนี้</div>
+        <div class="app-card" style="background:#FAFAFE;border:1px solid #534AB7;padding:6px">
+          <div class="app-top">
+            <div class="avatar">ส</div>
+            <div class="app-info">
+              <div class="nm">ภญ.สมศักดิ์ ใจดี</div>
+              <div class="me">⭐ 4.8 · 12 งาน · 5 ปี</div>
+              <div class="li" style="color:#3C3489">บางนา · ห่าง 2.3 กม.</div>
+            </div>
+            <div class="score-bx" style="background:#EEEDFE">
+              <div class="n" style="color:#26215C">87</div>
+              <div class="l" style="color:#3C3489">match</div>
+            </div>
+          </div>
+        </div>
+        <div class="app-card" style="padding:6px">
+          <div class="app-top">
+            <div class="avatar" style="background:#6366F1">ว</div>
+            <div class="app-info">
+              <div class="nm">ภก.วรินทร์ บุญมา</div>
+              <div class="me">⭐ 4.6 · 8 งาน · 3 ปี</div>
+              <div class="li" style="color:#3C3489">บางพลัด · ห่าง 8.1 กม.</div>
+            </div>
+            <div class="score-bx" style="background:#F1EFE8">
+              <div class="n" style="color:#444441">73</div>
+              <div class="l" style="color:#888780">match</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num purple">STEP 1 · FIND</div>
+      <div class="step-title">ค้นหาเภสัชที่ "เปิดรับงาน"</div>
+      <div class="step-body">Filter chips: วัน · ช่วงเวลา · จังหวัด · เห็นเฉพาะเภสัชที่ <code>availability</code> ตรง + open-to-work toggle เปิด · sort by match score (40% time + 30% area + 20% rating + 10% activity)</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 2: Send request -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>10:22</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">ส่งคำขอจองงาน</span><span></span></div>
+        <div class="hero" style="background:linear-gradient(135deg,#EEEDFE,#fff);border:0.5px solid #534AB7">
+          <div class="pn" style="color:#26215C">ส่งถึง: ภญ.สมศักดิ์ ใจดี</div>
+          <div class="lo" style="color:#3C3489">⭐ 4.8 · ตอบเร็วเฉลี่ย 2 ชม.</div>
+        </div>
+        <div class="section-mini">📅 วัน + เวลา</div>
+        <div style="background:#F1EFE8;border-radius:8px;padding:6px;font-size:8px;color:#444441">พรุ่งนี้ · 25 พ.ค. · 09:00 – 18:00 (9 ชม.)</div>
+        <div class="section-mini">💵 ค่าตอบแทน (฿/ชม.)</div>
+        <div style="display:flex;align-items:center;gap:5px">
+          <div style="flex:1;background:#fff;border:1px solid #534AB7;border-radius:8px;padding:6px;font-size:11px;font-weight:600;color:#26215C;text-align:center">400</div>
+          <div style="font-size:8px;color:#888780">= ฿3,600 รวม</div>
+        </div>
+        <div class="section-mini">💬 ข้อความ (ไม่บังคับ)</div>
+        <div style="background:#F1EFE8;border-radius:8px;padding:6px;font-size:8px;color:#888780;min-height:20px">ร้านอยู่ใกล้ MRT บางนา ครับ</div>
+        <div class="cta-p" style="margin-top:auto"><div class="b">ส่งคำขอ →</div></div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num purple">STEP 2 · SEND</div>
+      <div class="step-title">Form ส่งคำขอ pre-filled</div>
+      <div class="step-body">Date/time pre-fill จาก filter ก่อนหน้า · pharmacy ใส่ rate (default 400 ฿/ชม.) · total auto-calc · optional message · submit → <code>createMatchRequest()</code> · push ไปหา pharmacist + email</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 3: Pharmacist receives + opens -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>10:35</span><span>5G</span></div>
+      <div class="screen">
+        <div class="greet"><div><div class="hi">ยินดีต้อนรับ 👋</div><div class="name">ภญ.สมศักดิ์</div></div><div class="bell" style="background:#EEEDFE;color:#3C3489">🔔</div></div>
+        <div style="background:#EEEDFE;border:1px solid #534AB7;border-radius:10px;padding:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:9px;font-weight:600;color:#26215C">📨 คำขอจองงานใหม่</div>
+            <div style="font-size:7px;color:#A32D2D;font-weight:600">⏱ เหลือ 23 ชม.</div>
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:7px;margin-top:5px">
+            <div style="display:flex;gap:6px;align-items:center">
+              <div class="avatar" style="background:#6366F1;width:26px;height:26px;font-size:11px">ร</div>
+              <div style="flex:1">
+                <div style="font-size:9px;font-weight:600;color:#2C2C2A">ร้านยาสุขใจ</div>
+                <div style="font-size:7px;color:#888780">⭐ 4.8 · 124 งาน</div>
+              </div>
+            </div>
+            <div style="margin-top:5px;display:grid;grid-template-columns:1fr 1fr;gap:5px">
+              <div style="background:#F1EFE8;border-radius:6px;padding:4px;font-size:7px;text-align:center;color:#444441">📅 พรุ่งนี้<br><b>09–18</b></div>
+              <div style="background:#E1F5EE;border-radius:6px;padding:4px;font-size:7px;text-align:center;color:#0F6E56">💵 ฿3,600<br><b>400/ชม.</b></div>
+            </div>
+            <div style="font-size:7px;color:#888780;margin-top:4px;font-style:italic">"ร้านอยู่ใกล้ MRT บางนา ครับ"</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:auto">
+          <div style="background:#FCEBEB;color:#A32D2D;border-radius:8px;padding:7px;text-align:center;font-size:9px;font-weight:600">ปฏิเสธ</div>
+          <div style="background:#FAEEDA;color:#854F0B;border-radius:8px;padding:7px;text-align:center;font-size:9px;font-weight:600">ต่อรอง</div>
+          <div style="background:#1D9E75;color:#fff;border-radius:8px;padding:7px;text-align:center;font-size:9px;font-weight:600">ยอมรับ ✓</div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num teal">STEP 3 · PHARMACIST DECIDES</div>
+      <div class="step-title">Match request detail · 3 ทางเลือก</div>
+      <div class="step-body">Push: "ร้านยาสุขใจ ส่งคำขอจองงาน..." · เปิดดูเห็นทุกรายละเอียด + countdown expiry · 3 ปุ่ม: <code>ปฏิเสธ</code> / <code>ต่อรอง</code> (counter) / <code>ยอมรับ</code> · ถ้ายอมรับ → จบ flow (auto-job + chat)</div>
+    </div>
+  </div>
+  <div class="branch"><span>↓ accept (จบ)</span><span>↓ counter (loop)</span></div>
+
+  <!-- STEP 4: Counter form (pharmacist) -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>10:37</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">ต่อรองข้อเสนอ</span><span></span></div>
+        <div style="background:#FAEEDA;border-radius:8px;padding:6px;font-size:8px;color:#412402">💡 เปลี่ยน price/time/date · ร้านจะเห็นทั้ง 2 เวอร์ชั่นเปรียบเทียบ</div>
+        <div class="section-mini">💵 ค่าตอบแทน/ชม. (เดิม: 400)</div>
+        <div style="background:#fff;border:1px solid #1D9E75;border-radius:8px;padding:6px;font-size:11px;font-weight:600;color:#04342C;text-align:center">450</div>
+        <div class="section-mini">🕐 เวลา (เดิม: 09–18)</div>
+        <div style="background:#fff;border:1px solid #1D9E75;border-radius:8px;padding:6px;font-size:9px;text-align:center;color:#04342C">10:00 – 18:00 <span style="color:#888780">(8 ชม.)</span></div>
+        <div style="background:#E1F5EE;border-radius:8px;padding:6px;text-align:center;font-size:8px;color:#0F6E56">รวม <b style="font-size:11px">฿3,600</b> (เท่าเดิม · ทำสั้นกว่า)</div>
+        <div class="section-mini">💬 เหตุผล (ไม่บังคับ)</div>
+        <div style="background:#F1EFE8;border-radius:8px;padding:6px;font-size:8px;color:#888780">มีนัดตอน 8 โมง พอทำได้ 10 ขึ้น</div>
+        <div style="background:#1D9E75;color:#fff;border-radius:10px;padding:9px;text-align:center;font-size:10px;font-weight:600;margin-top:auto">ส่งข้อเสนอใหม่ →</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num teal">STEP 4 · COUNTER OFFER</div>
+      <div class="step-title">แก้ rate / time / date</div>
+      <div class="step-body">Pharmacist เปลี่ยนเงื่อนไขที่ไม่ตรง · เปรียบเทียบกับ original · system สร้าง new record ใน <code>match_requests</code> โดย <code>parent_id</code> ชี้ original (chain) · status เปลี่ยนเป็น <code>countered</code> · push pharmacy</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 5: Pharmacy sees counter (chain view) -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>11:05</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">การต่อรอง</span><span class="l">⋯</span></div>
+        <div style="background:#EEEDFE;border-radius:8px;padding:6px;font-size:8px;color:#26215C">💬 ภญ.สมศักดิ์ ต่อรองกลับ · ดู 2 รอบเปรียบเทียบ</div>
+
+        <div style="background:#fff;border:0.5px solid #E5E5E0;border-radius:8px;padding:7px;opacity:0.6">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:8px;font-weight:600;color:#888780">รอบ 1 · คุณส่ง (10:22)</div>
+            <span class="pill" style="background:#F1EFE8;color:#888780">superseded</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px">
+            <div style="font-size:7px;color:#888780">🕐 09–18 (9 ชม.)</div>
+            <div style="font-size:7px;color:#888780">💵 400/ชม. · ฿3,600</div>
+          </div>
+        </div>
+
+        <div style="background:#FFFCF5;border:1px solid #BA7517;border-radius:8px;padding:7px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:8px;font-weight:600;color:#854F0B">รอบ 2 · เภสัชต่อรอง (10:37)</div>
+            <span class="pill" style="background:#FAEEDA;color:#854F0B">รอตอบ</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px">
+            <div style="font-size:7px;color:#412402">🕐 <b>10–18</b> (8 ชม.)</div>
+            <div style="font-size:7px;color:#412402">💵 <b>450</b>/ชม. · ฿3,600</div>
+          </div>
+          <div style="font-size:7px;color:#888780;font-style:italic;margin-top:3px">"มีนัดตอน 8 โมง พอทำได้ 10 ขึ้น"</div>
+        </div>
+
+        <div style="font-size:7px;color:#A32D2D;font-weight:600;text-align:right">⏱ เหลือ 22 ชม. ที่จะตอบ</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:auto">
+          <div style="background:#FCEBEB;color:#A32D2D;border-radius:8px;padding:7px;text-align:center;font-size:8px;font-weight:600">ปฏิเสธ</div>
+          <div style="background:#FAEEDA;color:#854F0B;border-radius:8px;padding:7px;text-align:center;font-size:8px;font-weight:600">ต่อรองกลับ</div>
+          <div style="background:#534AB7;color:#fff;border-radius:8px;padding:7px;text-align:center;font-size:8px;font-weight:600">ยอมรับ ✓</div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num purple">STEP 5 · CHAIN VIEW</div>
+      <div class="step-title">เปรียบเทียบ + 3 ทางเลือก</div>
+      <div class="step-body">Pharmacy เห็น chain ครบ (รอบเก่า opacity ต่ำ + "superseded") · รอบใหม่เด่น amber · 3 ปุ่ม: <code>ปฏิเสธ</code> / <code>ต่อรองกลับ</code> (loop) / <code>ยอมรับ</code> · ถ้า counter back → loop กลับไป step 3 ฝั่ง pharmacist</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 6: Final accepted -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>11:08</span><span>5G</span></div>
+      <div class="screen">
+        <div style="background:#EAF3DE;border:1px solid #639922;border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:22px;color:#3B6D11">✓</div>
+          <div style="font-size:11px;font-weight:600;color:#173404;margin-top:3px">ตกลงข้อเสนอ</div>
+          <div style="font-size:8px;color:#3B6D11;margin-top:4px;line-height:1.5">งานสร้างอัตโนมัติ + chat เปิดแล้ว<br>หัก ฿3,600 escrow · ส่งให้เมื่องานเสร็จ</div>
+        </div>
+        <div class="chat-head" style="margin-top:6px">
+          <div class="av-teal">ส</div>
+          <div><div class="n">ภญ.สมศักดิ์ ใจดี</div></div>
+        </div>
+        <div class="sys-pill">✓ ตกลงข้อเสนอ · งานเป็นของคุณแล้ว</div>
+        <div class="sys-pill" style="background:#F1EFE8;color:#5F5E5A">📅 พรุ่งนี้ · 10–18 · ฿3,600</div>
+        <div class="bub-teal-them">ขอบคุณค่ะ พรุ่งนี้เจอกัน 10:00</div>
+        <div class="bub-purple-mine">ครับ ขอเบอร์ติดต่อด้วยนะคะ</div>
+        <div class="compose">
+          <div class="plus">+</div>
+          <div class="in">พิมพ์ข้อความ...</div>
+          <div class="sd-purple">↑</div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num purple">STEP 6 · ACCEPTED ✓</div>
+      <div class="step-title">Auto-create job + chat opens</div>
+      <div class="step-body">ฝ่ายใดฝ่ายหนึ่งกดยอมรับ → DB trigger สร้าง <code>jobs</code> row ใหม่ (status=matched · selected_applicant_id=pharmacist · price/time ตามรอบล่าสุด) · chat_thread + system message · escrow hold · ทำงานปกติเหมือน flow 2/3</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- FLOW 5: จภก.1 LIFECYCLE -->
+<!-- =================================================================== -->
+<section id="flow5">
+  <div class="section-head">
+    <div class="num">FLOW 5 / 7 · COMPLIANCE (amber → blue → green)</div>
+    <h2>จภก.1 lifecycle</h2>
+    <div class="desc">เอกสารระเบียบบังคับ — ทุกครั้งที่เภสัชกรทำงาน locum แทนเภสัชกรประจำร้าน ต้องแจ้ง สสจ./อย. ผ่าน "จภก.1" · Phardee auto-generate เมื่อ matched + auto-route ตาม pharmacy_license_issuing_province (build58 · กทม → อย, ตจว → สสจ จังหวัดออกใบ) · PDF render server-side ด้วย Puppeteer + chromium-min v141 (Phase 3c.4) · สสจ. login ผ่าน magic link (build57) · ทุกฟิลด์รวม pharmacy_phone + main_pharmacist_hours auto-fill (build59 · Phase 3c.11)</div>
+  </div>
+
+  <div class="signup-svg-wrap">
+    <svg viewBox="0 0 680 720" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+      <defs>
+        <marker id="arr-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#888780"/>
+        </marker>
+        <marker id="arr-5r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#E24B4A"/>
+        </marker>
+      </defs>
+
+      <rect x="220" y="20" width="240" height="60" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="232" y="38" font-size="10" fill="#888780" font-weight="600">TRIGGER · STEP 0</text>
+      <text x="232" y="56" font-size="13" fill="#2C2C2A" font-weight="500">Match สำเร็จ (จาก flow 2/4)</text>
+      <text x="232" y="71" font-size="11" fill="#888780">jobs.status = matched</text>
+      <line x1="340" y1="80" x2="340" y2="105" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-5)"/>
+
+      <rect x="220" y="110" width="240" height="64" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+      <text x="232" y="128" font-size="10" fill="#854F0B" font-weight="600">STEP 1 · AUTO · status=pending</text>
+      <text x="232" y="146" font-size="13" fill="#412402" font-weight="500">DB trigger create จภก.1</text>
+      <text x="232" y="162" font-size="11" fill="#854F0B">ดึง pharmacy + pharmacist + job data</text>
+
+      <text x="115" y="200" font-size="10" fill="#A32D2D" font-weight="600">ขาดข้อมูล</text>
+      <text x="475" y="200" font-size="10" fill="#888780" font-weight="600">ข้อมูลครบ</text>
+      <line x1="340" y1="174" x2="155" y2="215" stroke="#E24B4A" stroke-width="1.5" marker-end="url(#arr-5r)"/>
+      <line x1="340" y1="174" x2="525" y2="215" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-5)"/>
+
+      <rect x="20" y="220" width="270" height="80" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+      <text x="32" y="238" font-size="10" fill="#A32D2D" font-weight="600">BLOCKER · pharmacy</text>
+      <text x="32" y="256" font-size="13" fill="#501313" font-weight="500">เพิ่มลายเซ็น + license holder</text>
+      <text x="32" y="272" font-size="11" fill="#A32D2D">เปิด profile → กรอก:</text>
+      <text x="32" y="286" font-size="11" fill="#A32D2D">license_holder_name + main_pharmacist + signature</text>
+
+      <rect x="380" y="220" width="280" height="80" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="392" y="238" font-size="10" fill="#888780" font-weight="600">STEP 2 · BOTH PARTIES</text>
+      <text x="392" y="256" font-size="13" fill="#2C2C2A" font-weight="500">เห็น badge "รอดำเนินการ"</text>
+      <text x="392" y="272" font-size="11" fill="#888780">job detail แสดง JorporStatusBadge</text>
+      <text x="392" y="286" font-size="11" fill="#888780">+ "ดู จภก.1" → เปิดเว็บ</text>
+
+      <path d="M 155 300 Q 155 340 340 350" fill="none" stroke="#888780" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-5)"/>
+      <text x="180" y="335" font-size="10" fill="#888780" font-style="italic">กรอกเสร็จ</text>
+      <line x1="520" y1="300" x2="340" y2="350" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-5)"/>
+
+      <rect x="220" y="355" width="240" height="64" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+      <text x="232" y="373" font-size="10" fill="#0C447C" font-weight="600">STEP 3 · status=sent</text>
+      <text x="232" y="391" font-size="13" fill="#042C53" font-weight="500">ส่งให้ สสจ. (auto/manual)</text>
+      <text x="232" y="407" font-size="11" fill="#0C447C">edge function ส่ง email + access_token</text>
+      <line x1="340" y1="419" x2="340" y2="445" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-5)"/>
+
+      <rect x="200" y="450" width="280" height="72" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+      <text x="212" y="468" font-size="10" fill="#0C447C" font-weight="600">STEP 4 · สสจ. (third party)</text>
+      <text x="212" y="486" font-size="13" fill="#042C53" font-weight="500">เปิด link · กดรับทราบ</text>
+      <text x="212" y="502" font-size="11" fill="#0C447C">edge function block ack จาก pharmacy/pharmacist token</text>
+      <text x="212" y="516" font-size="11" fill="#0C447C">(token แยกชั้น · กัน self-ack)</text>
+      <line x1="340" y1="522" x2="340" y2="548" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-5)"/>
+
+      <rect x="220" y="553" width="240" height="72" rx="10" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+      <text x="232" y="571" font-size="10" fill="#3B6D11" font-weight="600">STEP 5 · status=acknowledged ✓</text>
+      <text x="232" y="589" font-size="13" fill="#173404" font-weight="500">สสจ. รับทราบ</text>
+      <text x="232" y="605" font-size="11" fill="#3B6D11">acknowledged_at บันทึก timestamp</text>
+      <text x="232" y="619" font-size="11" fill="#3B6D11">ทั้ง 2 ฝ่าย print PDF ได้</text>
+
+      <g transform="translate(20, 645)">
+        <text x="0" y="0" font-size="10" fill="#888780" font-weight="600">STATUS (จาก lib/jorpor.ts)</text>
+        <rect x="0" y="10" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+        <text x="20" y="21" font-size="11" fill="#888780">pending · รอดำเนินการ</text>
+        <rect x="160" y="10" width="14" height="14" rx="3" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+        <text x="180" y="21" font-size="11" fill="#888780">sent · ส่ง สสจ. แล้ว</text>
+        <rect x="305" y="10" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+        <text x="325" y="21" font-size="11" fill="#888780">acknowledged · รับทราบ</text>
+        <rect x="475" y="10" width="14" height="14" rx="3" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+        <text x="495" y="21" font-size="11" fill="#888780">failed</text>
+        <rect x="540" y="10" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+        <text x="560" y="21" font-size="11" fill="#888780">cancelled</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- STEP 1: Pharmacy fills license_holder + signature (one-time setup) -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>14:20</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">โปรไฟล์ร้านยา</span><span></span></div>
+        <div style="background:#FCEBEB;border:1px solid #E24B4A;border-radius:8px;padding:6px;font-size:8px;color:#501313">⚠ ต้องกรอกข้อมูลสำหรับ จภก.1 ก่อนรับเภสัชกร locum</div>
+        <div class="section-mini">ผู้รับใบอนุญาต</div>
+        <div style="background:#fff;border:1px solid #534AB7;border-radius:8px;padding:6px;font-size:9px;color:#26215C">นายสมหวัง ตั้งใจ</div>
+        <div class="section-mini">เภสัชกรประจำร้าน</div>
+        <div style="background:#fff;border:0.5px solid #E5E5E0;border-radius:8px;padding:6px;font-size:9px;color:#444441">ภก.มานพ สุขใจ · ภ.98765</div>
+        <div class="section-mini">ลายเซ็น</div>
+        <div style="background:#F1EFE8;border:1px dashed #888780;border-radius:8px;padding:14px;text-align:center;font-size:8px;color:#888780">✍ แตะเพื่อเซ็น</div>
+        <div class="cta-p" style="margin-top:auto"><div class="b">บันทึก · เสร็จ ✓</div></div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num purple">STEP 1 · PHARMACY SETUP (one-time)</div>
+      <div class="step-title">ลายเซ็น + license holder data</div>
+      <div class="step-body">เภสัชกรเข้ามาทำงาน locum ครั้งแรก → ร้านต้องกรอก: <code>license_holder_name</code> · <code>main_pharmacist_name + license</code> · <code>signature_image_url</code> (เซ็นบน canvas) · ทำครั้งเดียว · ใช้ได้ตลอด</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 2: Both see badge in job detail -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>14:25</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">รายละเอียดงาน</span><span class="l">⋯</span></div>
+        <div class="summary">
+          <div class="ti">เภสัชกรกะเช้า</div>
+          <div class="ln">📅 พรุ่งนี้ · 25 พ.ค.</div>
+          <div class="ln">🕐 08:00–12:00 · ฿1,600</div>
+          <div style="display:inline-block;background:#EAF3DE;color:#3B6D11;font-size:7px;padding:2px 7px;border-radius:999px;margin-top:4px;font-weight:600">จับคู่แล้ว</div>
+        </div>
+        <div style="background:#FFFCF5;border:1px solid #BA7517;border-radius:10px;padding:8px">
+          <div style="font-size:9px;font-weight:600;color:#412402;margin-bottom:5px">📄 สถานะ จภก.1</div>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div style="display:flex;align-items:center;gap:3px;background:#FAEEDA;color:#854F0B;font-size:8px;padding:3px 8px;border-radius:999px;font-weight:600">
+              ⏳ รอดำเนินการ
+            </div>
+          </div>
+          <div style="background:#EEEDFE;border:1px solid #534AB7;border-radius:8px;padding:5px 8px;margin-top:5px;display:flex;align-items:center;gap:4px">
+            <span style="font-size:11px">📄</span>
+            <span style="font-size:9px;font-weight:600;color:#3C3489;flex:1">ดู จภก.1</span>
+            <span style="font-size:9px;color:#3C3489">↗</span>
+          </div>
+          <div style="font-size:7px;color:#888780;margin-top:3px">เปิดในเว็บเพื่อดูเอกสารและพิมพ์ PDF</div>
+        </div>
+        <div style="font-size:8px;color:#888780;text-align:center;margin-top:auto">⋮ scroll ลงเพื่อดู applicants · ปิดงาน · ยกเลิก</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num amber">STEP 2 · STATUS BADGE</div>
+      <div class="step-title">job detail · ทั้ง 2 ฝ่ายเห็น</div>
+      <div class="step-body">หลัง match: <code>JorporStatusBadge</code> ปรากฏใน job detail (pharmacy + pharmacist เห็นเหมือนกัน) · ปุ่ม "ดู จภก.1" → <code>Linking.openURL(phardee.com/jorpor/view/{access_token})</code> · เปิดในเบราว์เซอร์ (รองรับการพิมพ์ PDF)</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 3: Web view of จภก.1 -->
+  <div class="row">
+    <div class="mockup" style="width:240px">
+      <div class="topbar" style="font-family:monospace"><span>🔒 phardee.com</span><span></span></div>
+      <div class="screen" style="background:#FAFAF8;padding:6px">
+        <div style="background:#fff;border:0.5px solid #D3D1C7;padding:10px;font-size:7px;color:#2C2C2A;line-height:1.4">
+          <div style="text-align:center;border-bottom:0.5px solid #888780;padding-bottom:4px;margin-bottom:5px">
+            <div style="font-size:9px;font-weight:600">หนังสือแจ้งการประกอบวิชาชีพ</div>
+            <div style="font-size:8px;font-weight:600">เภสัชกรรม (จภก.1)</div>
+            <div style="font-size:6px;color:#888780;margin-top:2px">เลขที่เอกสาร: PHD-2026-00142</div>
+          </div>
+          <div style="margin-bottom:3px"><b>ร้านยา:</b> ร้านยาสุขใจ</div>
+          <div style="margin-bottom:3px"><b>ใบอนุญาต:</b> ขย.1-12345</div>
+          <div style="margin-bottom:3px"><b>ที่อยู่:</b> 123 ถ.สุขุมวิท บางนา กทม.</div>
+          <div style="margin-bottom:3px"><b>ผู้รับใบอนุญาต:</b> นายสมหวัง ตั้งใจ</div>
+          <div style="margin-bottom:3px"><b>เภสัชประจำร้าน:</b> ภก.มานพ สุขใจ ภ.98765</div>
+          <div style="border-top:0.5px dashed #D3D1C7;margin:5px 0;padding-top:4px">
+            <div><b>เภสัชกร locum:</b></div>
+            <div>ภญ.สมศักดิ์ ใจดี · ภ.12345</div>
+          </div>
+          <div><b>วันที่:</b> 25 พ.ค. 2569</div>
+          <div><b>เวลา:</b> 08:00 - 12:00 น.</div>
+          <div style="margin-top:6px;display:flex;justify-content:space-between;font-size:6px;border-top:0.5px solid #D3D1C7;padding-top:5px">
+            <div>ลงชื่อ ............<br>(ผู้รับใบอนุญาต)</div>
+            <div style="text-align:center">✍ <br>(ลายเซ็น)</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px;margin-top:5px">
+          <div style="flex:1;background:#fff;border:1px solid #888780;border-radius:6px;padding:5px;text-align:center;font-size:8px">🖨 พิมพ์</div>
+          <div style="flex:1;background:#fff;border:1px solid #888780;border-radius:6px;padding:5px;text-align:center;font-size:8px">📥 ดาวน์โหลด PDF</div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num gray">STEP 3 · WEB VIEW</div>
+      <div class="step-title">phardee.com/jorpor/view/{token}</div>
+      <div class="step-body">PDF-style view บนเว็บ · ข้อมูลครบตาม template จภก.1 ราชการ · มีปุ่มพิมพ์ + ดาวน์โหลด PDF · ดูได้ทั้ง pharmacy + pharmacist · access_token เป็น public token (RLS-bypass) · expire เมื่อ job cancelled</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 4: Email to สสจ. -->
+  <div class="row">
+    <div class="mockup" style="width:240px">
+      <div class="topbar" style="font-family:monospace"><span>📧 mail.cdg.go.th</span><span></span></div>
+      <div class="screen" style="background:#fff;padding:8px">
+        <div style="font-size:8px;color:#888780;border-bottom:0.5px solid #E5E5E0;padding-bottom:5px;margin-bottom:5px">
+          <div><b>From:</b> noreply@phardee.com</div>
+          <div><b>To:</b> jorpor@bkk.cdg.go.th</div>
+          <div><b>Subject:</b> [จภก.1] ร้านยาสุขใจ · 25 พ.ค. 2569</div>
+        </div>
+        <div style="font-size:9px;color:#2C2C2A;line-height:1.6">
+          เรียน สสจ. กรุงเทพมหานคร<br><br>
+          ร้านยาสุขใจ (ขย.1-12345) แจ้งการประกอบวิชาชีพเภสัชกรรมโดยเภสัชกร locum<br><br>
+          <b>เภสัชกร:</b> ภญ.สมศักดิ์ ใจดี (ภ.12345)<br>
+          <b>วันที่:</b> 25 พ.ค. 2569 · 08:00–12:00<br><br>
+          กดดูเอกสารและรับทราบที่:
+        </div>
+        <div style="background:#E6F1FB;border:1px solid #378ADD;border-radius:8px;padding:7px;margin-top:6px;text-align:center;font-size:9px;color:#042C53;font-weight:600">
+          🔗 รับทราบเอกสาร
+        </div>
+        <div style="font-size:7px;color:#888780;margin-top:4px;text-align:center">phardee.com/jorpor/ack/{ack_token}</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num gray">STEP 4 · SEND TO สสจ.</div>
+      <div class="step-title">Email ผ่าน Resend + ack token แยก</div>
+      <div class="step-body">Pharmacy หรือ admin trigger ส่ง · edge function ใช้ Resend (Phardee email infra) ส่ง email ถึง สสจ. ของจังหวัด · มี link พิเศษ <code>ack_token</code> (คนละตัวกับ view_token) · status = <code>sent</code> · บันทึก <code>sent_at + sent_to_email</code></div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 5: สสจ. acknowledges -->
+  <div class="row">
+    <div class="mockup" style="width:240px">
+      <div class="topbar" style="font-family:monospace"><span>🔒 phardee.com</span><span></span></div>
+      <div class="screen" style="background:#FAFAF8;padding:8px">
+        <div style="background:#fff;border:1px solid #639922;border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:28px">📋</div>
+          <div style="font-size:11px;font-weight:600;color:#173404;margin-top:4px">รับทราบเอกสาร จภก.1</div>
+          <div style="font-size:8px;color:#3B6D11;margin-top:4px;line-height:1.5">
+            ร้านยาสุขใจ<br>
+            เภสัชกร: ภญ.สมศักดิ์ ใจดี<br>
+            วันที่: 25 พ.ค. 2569
+          </div>
+        </div>
+        <div style="background:#fff;border:0.5px solid #E5E5E0;border-radius:8px;padding:7px;margin-top:5px">
+          <div style="font-size:8px;font-weight:600;color:#2C2C2A">เจ้าหน้าที่ สสจ.</div>
+          <div style="font-size:8px;color:#888780;margin-top:2px">นางวิภา ตรวจราชการ</div>
+        </div>
+        <div style="background:#EAF3DE;border:1px solid #639922;border-radius:10px;padding:9px;text-align:center;font-size:10px;font-weight:600;color:#173404;margin-top:5px">
+          ✓ รับทราบ
+        </div>
+        <div style="font-size:7px;color:#888780;text-align:center;margin-top:5px">เอกสารจะถูกบันทึก<br>+ แจ้งกลับร้านยาอัตโนมัติ</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num gray">STEP 5 · สสจ. ACKNOWLEDGES</div>
+      <div class="step-title">รับทราบผ่าน ack_token</div>
+      <div class="step-body">สสจ. กดลิงก์ใน email → หน้า acknowledge บนเว็บ · edge function ตรวจว่า token ถูกต้อง + ไม่ใช่ token ของ pharmacy/pharmacist (กัน self-ack · defense-in-depth) · กด "รับทราบ" → status = <code>acknowledged</code> + <code>acknowledged_at</code> = NOW()</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 6: Both see acknowledged -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>16:42</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">รายละเอียดงาน</span><span class="l">⋯</span></div>
+        <div class="summary">
+          <div class="ti">เภสัชกรกะเช้า</div>
+          <div class="ln">📅 พรุ่งนี้ · 25 พ.ค.</div>
+          <div class="ln">🕐 08:00–12:00 · ฿1,600</div>
+        </div>
+        <div style="background:#EAF3DE;border:1px solid #639922;border-radius:10px;padding:8px">
+          <div style="font-size:9px;font-weight:600;color:#173404;margin-bottom:5px">📄 สถานะ จภก.1</div>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div style="display:flex;align-items:center;gap:3px;background:#EAF3DE;color:#173404;font-size:8px;padding:3px 8px;border-radius:999px;font-weight:600;border:1px solid #639922">
+              ✓ สสจ. รับทราบ
+            </div>
+          </div>
+          <div style="font-size:7px;color:#3B6D11;margin-top:4px">รับทราบเมื่อ 25 พ.ค. 16:40 น.<br>โดย นางวิภา ตรวจราชการ</div>
+          <div style="background:#fff;border:1px solid #639922;border-radius:8px;padding:5px 8px;margin-top:5px;display:flex;align-items:center;gap:4px">
+            <span style="font-size:11px">📥</span>
+            <span style="font-size:9px;font-weight:600;color:#173404;flex:1">ดาวน์โหลด PDF</span>
+            <span style="font-size:9px;color:#173404">↗</span>
+          </div>
+        </div>
+        <div style="background:#FAEEDA;border-radius:8px;padding:6px;display:flex;align-items:center;gap:5px;margin-top:auto">
+          <span style="font-size:13px">⭐</span>
+          <div style="flex:1;font-size:9px;color:#412402;font-weight:600">งานเสร็จแล้ว · ให้คะแนนเภสัชกร</div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num gray">STEP 6 · ACKNOWLEDGED ✓</div>
+      <div class="step-title">เก็บไว้ตลอดไป · พิมพ์ได้</div>
+      <div class="step-body">Badge เปลี่ยนเป็น "✓ สสจ. รับทราบ" (เขียว) · บอกชื่อ + เวลาที่รับทราบ · ปุ่มดาวน์โหลด PDF ใช้ได้ · เก็บไว้ใน <code>jorpor_submissions</code> ตลอดไป (compliance audit) · หลังจากนี้ flow ปิดงาน + ให้คะแนนทำต่อปกติ</div>
+    </div>
+  </div>
+
+  <div style="background:var(--amber-soft);border:0.5px solid var(--amber);border-radius:12px;padding:14px 18px;margin-top:20px">
+    <div style="font-size:11px;font-weight:600;color:var(--amber-dark);margin-bottom:6px">⚠ KNOWN ISSUES (defer)</div>
+    <div style="font-size:12px;color:var(--text-sec);line-height:1.6">
+      <b>PDF page-break</b> — เอกสารจริงควรขึ้น 2 หน้าตาม template ของสำนักงานคณะกรรมการอาหารและยา · ตอนนี้ออกเป็นหน้าเดียว · ลอง 3 CSS approach ไม่สำเร็จ · ทางแก้ที่เหลือ: server-side PDF render (Puppeteer/Playwright ใน edge function) · functional แต่ยังไม่สวย<br><br>
+      <b>Auto-send vs manual</b> — ปัจจุบัน admin trigger ส่ง · ใน future: pharmacy ส่งเองได้ทันทีที่ matched · ต้องเช็ค workflow กับ สสจ. ก่อน
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- FLOW 6: PAYMENT + ESCROW (future design) -->
+<!-- =================================================================== -->
+<section id="flow6">
+  <div class="section-head">
+    <div class="num">FLOW 6 / 7 · PAYMENT (blue · proposed design)</div>
+    <h2>Payment + Escrow</h2>
+    <div class="desc">Opn Payments (PromptPay 1.65% fee) + DIY escrow state machine · pharmacy จ่ายเงินก่อนรับ pharmacist ทำงาน · ระบบ hold เงินไว้ · ปล่อยให้ pharmacist เมื่องานเสร็จ · cancel/dispute ก่อนปล่อย = refund</div>
+  </div>
+
+  <div style="background:var(--rose-soft);border:1px solid var(--rose);border-radius:12px;padding:14px 18px;margin-bottom:24px">
+    <div style="font-size:12px;font-weight:600;color:var(--rose);margin-bottom:4px">🚧 ยังไม่ implement · proposed design</div>
+    <div style="font-size:12px;color:var(--text-sec);line-height:1.6">
+      Blockers ที่ยังต้องผ่านก่อน:<br>
+      • <b>จดบริษัท</b> — Opn Payments ต้องมี juristic person + เลขทะเบียน 13 หลัก<br>
+      • <b>Legal review</b> — สัญญาเภสัช-ร้าน · TOS · refund policy · dispute resolution<br>
+      • <b>KYC compliance</b> — ผูกบัญชี PromptPay/ธนาคาร · ต้อง verify name match กับ ID card (อาจใช้ Flow 7 / Tier 1)<br>
+      <b>ระหว่างนี้ (Build #45):</b> match confirmation dialog ใน flow 2/4 เปลี่ยนข้อความเป็น "หมายเหตุ: ระบบ escrow กำลังพัฒนา · ตกลงค่าตอบแทนกับเภสัชกรโดยตรง" (Phase 3c.13 Pass 1.2) · <code>app/settings/bank.tsx</code> ยังเป็น placeholder UI
+    </div>
+  </div>
+
+  <div class="signup-svg-wrap">
+    <svg viewBox="0 0 680 540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+      <defs>
+        <marker id="arr-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#888780"/>
+        </marker>
+        <marker id="arr-6r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#E24B4A"/>
+        </marker>
+        <marker id="arr-6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#639922"/>
+        </marker>
+      </defs>
+
+      <text x="340" y="15" font-size="11" font-weight="600" fill="#888780" text-anchor="middle">ESCROW STATE MACHINE</text>
+
+      <rect x="40" y="40" width="160" height="64" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="52" y="58" font-size="10" fill="#888780" font-weight="600">STATE 1 · idle</text>
+      <text x="52" y="76" font-size="12" fill="#2C2C2A" font-weight="500">ยังไม่ต้องชำระ</text>
+      <text x="52" y="92" font-size="10" fill="#888780">job เปิดรับ · ไม่มี applicant</text>
+
+      <rect x="260" y="40" width="160" height="64" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+      <text x="272" y="58" font-size="10" fill="#0C447C" font-weight="600">STATE 2 · awaiting</text>
+      <text x="272" y="76" font-size="12" fill="#042C53" font-weight="500">รอ pharmacy ชำระ</text>
+      <text x="272" y="92" font-size="10" fill="#0C447C">accept applicant แล้ว · QR code</text>
+
+      <rect x="480" y="40" width="160" height="64" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+      <text x="492" y="58" font-size="10" fill="#0C447C" font-weight="600">STATE 3 · held</text>
+      <text x="492" y="76" font-size="12" fill="#042C53" font-weight="500">เงินอยู่ใน escrow</text>
+      <text x="492" y="92" font-size="10" fill="#0C447C">job locked · ทำงานได้</text>
+
+      <line x1="200" y1="72" x2="255" y2="72" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-6)"/>
+      <text x="210" y="68" font-size="9" fill="#888780">accept</text>
+      <line x1="420" y1="72" x2="475" y2="72" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-6)"/>
+      <text x="430" y="68" font-size="9" fill="#888780">paid</text>
+
+      <!-- Decision arrows from STATE 3 (x=560,y=104) down to outcome boxes (y=200) -->
+      <!-- Labels positioned ABOVE arrows · mid-way · not overlap with box headers -->
+      <line x1="560" y1="104" x2="510" y2="195" stroke="#639922" stroke-width="1.5" marker-end="url(#arr-6g)"/>
+      <text x="560" y="140" font-size="9" fill="#3B6D11" font-weight="600" text-anchor="middle">complete</text>
+
+      <line x1="540" y1="104" x2="310" y2="195" stroke="#E24B4A" stroke-width="1.5" marker-end="url(#arr-6r)"/>
+      <text x="380" y="140" font-size="9" fill="#A32D2D" font-weight="600" text-anchor="middle">cancel</text>
+
+      <line x1="520" y1="104" x2="120" y2="195" stroke="#BA7517" stroke-width="1.5" marker-end="url(#arr-6)"/>
+      <text x="180" y="140" font-size="9" fill="#BA7517" font-weight="600" text-anchor="middle">dispute → admin</text>
+
+      <!-- STATE 4/5/6 boxes — no overlap (x ranges: 40-200, 230-390, 420-600) · y=200 (down from 160) -->
+      <rect x="420" y="200" width="180" height="64" rx="10" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+      <text x="432" y="218" font-size="10" fill="#3B6D11" font-weight="600">STATE 4 · released ✓</text>
+      <text x="432" y="236" font-size="12" fill="#173404" font-weight="500">ปล่อยให้เภสัชกร</text>
+      <text x="432" y="252" font-size="10" fill="#3B6D11">โอนเข้า bank · 1-3 วันทำการ</text>
+
+      <rect x="230" y="200" width="160" height="64" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+      <text x="242" y="218" font-size="10" fill="#A32D2D" font-weight="600">STATE 5 · refunded</text>
+      <text x="242" y="236" font-size="12" fill="#501313" font-weight="500">คืนให้ร้านยา</text>
+      <text x="242" y="252" font-size="10" fill="#A32D2D">cancel by mutual · auto-refund</text>
+
+      <rect x="40" y="200" width="160" height="64" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+      <text x="52" y="218" font-size="10" fill="#854F0B" font-weight="600">STATE 6 · disputed</text>
+      <text x="52" y="236" font-size="12" fill="#412402" font-weight="500">รอ admin ตัดสิน</text>
+      <text x="52" y="252" font-size="10" fill="#854F0B">1-7 วัน · evidence-based</text>
+
+      <!-- Dashed resolve arrows from STATE 6 → STATE 4 / STATE 5 -->
+      <line x1="200" y1="232" x2="225" y2="232" stroke="#A32D2D" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arr-6r)"/>
+      <text x="105" y="285" font-size="9" fill="#A32D2D">resolve to refund →</text>
+      <path d="M 200 250 Q 290 290 415 245" fill="none" stroke="#639922" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arr-6g)"/>
+      <text x="285" y="298" font-size="9" fill="#3B6D11">resolve to release →</text>
+
+      <text x="340" y="335" font-size="11" font-weight="600" fill="#888780" text-anchor="middle">USER FLOW (HAPPY PATH)</text>
+
+      <rect x="60" y="335" width="115" height="46" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+      <text x="68" y="350" font-size="9" fill="#3C3489" font-weight="600">pharmacy</text>
+      <text x="68" y="365" font-size="11" fill="#26215C" font-weight="500">accept</text>
+      <text x="68" y="377" font-size="9" fill="#3C3489">applicant</text>
+
+      <line x1="178" y1="358" x2="208" y2="358" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-6)"/>
+
+      <rect x="210" y="335" width="115" height="46" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+      <text x="218" y="350" font-size="9" fill="#0C447C" font-weight="600">PromptPay QR</text>
+      <text x="218" y="365" font-size="11" fill="#042C53" font-weight="500">scan + pay</text>
+      <text x="218" y="377" font-size="9" fill="#0C447C">via Opn</text>
+
+      <line x1="328" y1="358" x2="358" y2="358" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-6)"/>
+
+      <rect x="360" y="335" width="115" height="46" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+      <text x="368" y="350" font-size="9" fill="#0C447C" font-weight="600">HELD</text>
+      <text x="368" y="365" font-size="11" fill="#042C53" font-weight="500">job locked</text>
+      <text x="368" y="377" font-size="9" fill="#0C447C">pharmacist เริ่มงาน</text>
+
+      <line x1="478" y1="358" x2="508" y2="358" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-6)"/>
+
+      <rect x="510" y="335" width="120" height="46" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+      <text x="518" y="350" font-size="9" fill="#3C3489" font-weight="600">pharmacy</text>
+      <text x="518" y="365" font-size="11" fill="#26215C" font-weight="500">กดปิดงาน</text>
+      <text x="518" y="377" font-size="9" fill="#3C3489">→ release</text>
+
+      <line x1="568" y1="381" x2="568" y2="410" stroke="#888780" stroke-width="1.5" marker-end="url(#arr-6g)"/>
+
+      <rect x="490" y="415" width="160" height="60" rx="8" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+      <text x="498" y="430" font-size="9" fill="#3B6D11" font-weight="600">pharmacist · bank</text>
+      <text x="498" y="446" font-size="11" fill="#173404" font-weight="500">รับเงิน 1-3 วันทำการ</text>
+      <text x="498" y="460" font-size="9" fill="#3B6D11">notification + history</text>
+
+      <g transform="translate(40, 495)">
+        <text x="0" y="0" font-size="10" fill="#888780" font-weight="600">FEES</text>
+        <rect x="0" y="10" width="600" height="32" rx="6" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.5"/>
+        <text x="14" y="28" font-size="11" fill="#0C447C" font-weight="500">Opn PromptPay 1.65% (เก็บจาก pharmacy) · Phardee fee TBD (เก็บจาก pharmacist · เสนอ 3-5%) · settlement T+1</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- STEP 1: Pharmacy accepts → must pay -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>14:30</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">รายละเอียดงาน</span><span class="l">⋯</span></div>
+        <div class="summary">
+          <div class="ti">เภสัชกรกะเช้า</div>
+          <div class="ln">ภญ.สมศักดิ์ ใจดี · matched</div>
+        </div>
+        <div style="background:#E6F1FB;border:1px solid #378ADD;border-radius:10px;padding:9px">
+          <div style="font-size:10px;font-weight:600;color:#042C53;margin-bottom:5px">💳 ต้องชำระเงินก่อนงานเริ่ม</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+            <div style="background:#fff;border-radius:6px;padding:5px;text-align:center">
+              <div style="font-size:7px;color:#888780">ค่าจ้าง</div>
+              <div style="font-size:11px;font-weight:600;color:#042C53">฿1,600</div>
+            </div>
+            <div style="background:#fff;border-radius:6px;padding:5px;text-align:center">
+              <div style="font-size:7px;color:#888780">ค่าธรรมเนียม</div>
+              <div style="font-size:11px;font-weight:600;color:#0C447C">฿26.40</div>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:6px;padding:6px;margin-top:4px;display:flex;justify-content:space-between;border:1px solid #378ADD">
+            <div style="font-size:9px;font-weight:600;color:#042C53">รวมต้องจ่าย</div>
+            <div style="font-size:13px;font-weight:700;color:#042C53">฿1,626.40</div>
+          </div>
+          <div style="background:#378ADD;color:#fff;border-radius:8px;padding:8px;text-align:center;font-size:10px;font-weight:600;margin-top:5px">
+            ชำระด้วย PromptPay →
+          </div>
+        </div>
+        <div style="font-size:8px;color:#888780;line-height:1.4">⏱ ต้องชำระภายใน 2 ชม. · ไม่งั้น match จะถูก cancel อัตโนมัติ</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num gray" style="color:#0C447C">STEP 1 · PAY REQUEST</div>
+      <div class="step-title">หลัง accept → ต้องชำระทันที</div>
+      <div class="step-body">ทันทีที่ pharmacy accept applicant → escrow state = <code>awaiting</code> · job ยังไม่ lock จนกว่าจะจ่าย · แสดง breakdown (ค่าจ้าง + Opn fee 1.65% = ฿26.40) · มี timer 2 ชม. · ถ้าไม่จ่าย match ยกเลิกอัตโนมัติ (pharmacist ได้ notif "ร้านยกเลิก")</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 2: PromptPay QR (Opn) -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>14:31</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">PromptPay</span><span class="l">⏱ 14:30</span></div>
+        <div style="background:#fff;border:1px solid #E5E5E0;border-radius:10px;padding:9px;text-align:center">
+          <div style="font-size:9px;color:#888780">ยอดที่ต้องชำระ</div>
+          <div style="font-size:18px;font-weight:700;color:#042C53">฿1,626.40</div>
+        </div>
+        <div style="background:#fff;border:1px solid #E5E5E0;border-radius:10px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="background:linear-gradient(45deg,#222 25%,transparent 25%,transparent 50%,#222 50%,#222 75%,transparent 75%);background-size:6px 6px;background-color:#fff;width:130px;height:130px;border:4px solid #fff;outline:1px solid #888780;position:relative">
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:3px;font-size:8px;font-weight:600;color:#042C53">PromptPay</div>
+          </div>
+          <div style="font-size:8px;color:#888780;margin-top:3px">สแกน QR ด้วย mobile banking</div>
+        </div>
+        <div style="background:#FAEEDA;border-radius:8px;padding:6px;display:flex;align-items:center;gap:5px">
+          <span style="font-size:11px">⏱</span>
+          <div style="flex:1">
+            <div style="font-size:9px;font-weight:600;color:#412402">เหลือเวลา 14:30 นาที</div>
+            <div style="font-size:7px;color:#854F0B">QR หมดอายุแล้วต้องเริ่มใหม่</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:auto">
+          <div style="background:#fff;border:1px solid #E5E5E0;border-radius:8px;padding:7px;text-align:center;font-size:9px;color:#5F5E5A">📥 บันทึก QR</div>
+          <div style="background:#fff;border:1px solid #E5E5E0;border-radius:8px;padding:7px;text-align:center;font-size:9px;color:#5F5E5A">📋 คัดลอกเลข</div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num gray" style="color:#0C447C">STEP 2 · PROMPTPAY QR</div>
+      <div class="step-title">Opn-generated QR · 15 min</div>
+      <div class="step-body">Opn API <code>POST /charges</code> → return QR string · render เป็น QR image · pharmacy เปิด mobile banking สแกน · QR หมดอายุ 15 นาที (ของ Opn) · webhook กลับมาบอก paid → status = <code>held</code> · มี fallback "บันทึก QR + คัดลอกเลข" ถ้าเปิดสองมือถือไม่ได้</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 3: Held - both see secure badge -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>14:32</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">รายละเอียดงาน</span><span class="l">⋯</span></div>
+        <div class="summary">
+          <div class="ti">เภสัชกรกะเช้า</div>
+          <div class="ln">ภญ.สมศักดิ์ ใจดี · matched</div>
+        </div>
+        <div style="background:#E6F1FB;border:1px solid #378ADD;border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:22px">🔒</div>
+          <div style="font-size:11px;font-weight:600;color:#042C53;margin-top:3px">เงิน ฿1,600 อยู่ใน escrow แล้ว</div>
+          <div style="font-size:8px;color:#0C447C;margin-top:4px;line-height:1.5">ปลอดภัย · ระบบจะปล่อยให้เภสัชกร<br>เมื่อคุณกดปิดงาน</div>
+        </div>
+        <div style="background:#fff;border:0.5px solid #E5E5E0;border-radius:8px;padding:6px;font-size:8px;color:#444441">
+          <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+            <span style="color:#888780">หมายเลข transaction</span>
+            <span style="font-family:monospace;color:#2C2C2A">opn_chrg_5x1k...</span>
+          </div>
+          <div style="display:flex;justify-content:space-between">
+            <span style="color:#888780">ชำระเมื่อ</span>
+            <span style="color:#2C2C2A">25 พ.ค. 14:32</span>
+          </div>
+        </div>
+        <div style="margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:5px">
+          <div style="background:#fff;border:1px solid #E5E5E0;border-radius:8px;padding:7px;text-align:center;font-size:9px;color:#5F5E5A">💬 แชท</div>
+          <div style="background:#EAF3DE;color:#3B6D11;border:1px solid #639922;border-radius:8px;padding:7px;text-align:center;font-size:9px;font-weight:600">✓ ปิดงาน</div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num gray" style="color:#0C447C">STEP 3 · HELD</div>
+      <div class="step-title">🔒 เงินเข้า escrow · job locked</div>
+      <div class="step-body">Webhook ยืนยัน paid → DB: <code>escrow_status = held</code> · ทั้ง 2 ฝ่ายเห็น badge · pharmacy ได้ปุ่ม "ปิดงาน" (release trigger) · pharmacist ได้ confidence ที่จะเริ่มงาน · transaction ID เก็บไว้สำหรับ audit</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 4: Pharmacist sees secure -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>14:33</span><span>5G</span></div>
+      <div class="screen">
+        <div class="topnav"><span class="l">‹</span><span class="t">งานของฉัน</span><span></span></div>
+        <div class="hero" style="background:linear-gradient(135deg,#E6F1FB,#fff);border:0.5px solid #378ADD">
+          <div class="pn" style="color:#042C53">ร้านยาสุขใจ ✓</div>
+          <div class="pr" style="color:#042C53">฿1,600</div>
+          <div class="pr-sub" style="color:#0C447C">พรุ่งนี้ · 08:00–12:00</div>
+        </div>
+        <div style="background:#EAF3DE;border:1px solid #639922;border-radius:10px;padding:9px">
+          <div style="font-size:11px;font-weight:600;color:#173404;margin-bottom:3px">🔒 เงินถูก hold แล้ว ปลอดภัย</div>
+          <div style="font-size:8px;color:#3B6D11;line-height:1.5">
+            ร้านยาจ่าย ฿1,600 เข้า Phardee แล้ว<br>
+            ระบบจะโอนให้คุณหลังร้านกดปิดงาน
+          </div>
+        </div>
+        <div style="background:#FFFCF5;border:1px solid #BA7517;border-radius:8px;padding:7px;display:flex;align-items:center;gap:5px">
+          <span style="font-size:14px">🏦</span>
+          <div style="flex:1">
+            <div style="font-size:9px;font-weight:600;color:#412402">ผูกบัญชี PromptPay</div>
+            <div style="font-size:7px;color:#854F0B">เพื่อรับเงินอัตโนมัติ · 30 วินาที</div>
+          </div>
+          <div style="font-size:9px;color:#854F0B">›</div>
+        </div>
+        <div style="display:flex;gap:4px;margin-top:auto">
+          <div style="flex:1;background:#1D9E75;color:#fff;border-radius:8px;padding:8px;text-align:center;font-size:10px;font-weight:600">💬 แชทกับร้าน</div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num teal">STEP 4 · PHARMACIST CONFIDENCE</div>
+      <div class="step-title">เห็นเงิน hold · ผูกบัญชี (one-time)</div>
+      <div class="step-body">Pharmacist เห็น "🔒 เงินถูก hold ปลอดภัย" — รู้ว่าร้านจ่ายแล้ว · ปลอดภัยที่จะไปทำงาน · ถ้ายังไม่ผูกบัญชี · banner เตือน "ผูกบัญชี PromptPay 30 วินาที" → ส่งไป <code>/settings/bank</code> · ถ้าไม่ผูก เงินค้างใน escrow · pharmacist ไม่ได้รับ</div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 5: Release -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>16:05</span><span>5G</span></div>
+      <div class="screen" style="padding:0;background:transparent">
+        <div class="alert-bg">
+          <div class="alert-card">
+            <div class="alert-title">ปล่อยเงินให้เภสัชกร?</div>
+            <div class="alert-body">
+              <b>ภญ.สมศักดิ์ ใจดี</b><br>
+              งาน: เภสัชกรกะเช้า · เสร็จแล้ว<br>
+              <span class="alert-price" style="color:#042C53">฿1,600</span>
+            </div>
+            <div class="alert-warn" style="background:#E6F1FB;color:#0C447C">
+              💡 หลังกด ปล่อยเงิน · เงินจะโอนเข้าบัญชีเภสัชกร<br>
+              ภายใน 1-3 วันทำการ · ทำใหม่ไม่ได้
+            </div>
+            <div class="alert-btns">
+              <div class="al-cancel">รอก่อน</div>
+              <div class="al-ok-teal" style="background:#378ADD">✓ ปล่อยเงิน</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num gray" style="color:#0C447C">STEP 5 · RELEASE</div>
+      <div class="step-title">Pharmacy กด "ปิดงาน" → confirm</div>
+      <div class="step-body">หลังเภสัชกรทำงานเสร็จ · pharmacy กด "ปิดงาน" → confirm dialog เตือนชัดเจน "ทำใหม่ไม่ได้" · กดยืนยัน → escrow state = <code>released</code> · Opn API <code>POST /transfers</code> โอนเข้าบัญชี pharmacist · webhook กลับมา confirm + บันทึก <code>released_at</code></div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <!-- STEP 6: Pharmacist receives -->
+  <div class="row">
+    <div class="mockup">
+      <div class="topbar"><span>16:07</span><span>5G</span></div>
+      <div class="screen">
+        <div class="greet"><div><div class="hi">ยินดีต้อนรับ 👋</div><div class="name">ภญ.สมศักดิ์</div></div><div class="bell" style="background:#EAF3DE;color:#3B6D11">🔔</div></div>
+        <div style="background:#EAF3DE;border:1px solid #639922;border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:24px">💰</div>
+          <div style="font-size:13px;font-weight:700;color:#173404;margin-top:3px">+ ฿1,600</div>
+          <div style="font-size:9px;color:#3B6D11;margin-top:3px">รับเงินจาก ร้านยาสุขใจ</div>
+        </div>
+        <div style="background:#fff;border:0.5px solid #E5E5E0;border-radius:8px;padding:7px">
+          <div style="display:flex;justify-content:space-between;font-size:8px;margin-bottom:3px">
+            <span style="color:#888780">งาน</span>
+            <span style="color:#2C2C2A">เภสัชกรกะเช้า</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:8px;margin-bottom:3px">
+            <span style="color:#888780">รับเข้าบัญชี</span>
+            <span style="color:#2C2C2A">PromptPay · 081-xxx-5678</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:8px">
+            <span style="color:#888780">คาดว่าได้รับ</span>
+            <span style="color:#3B6D11;font-weight:600">ภายใน 25 พ.ค. (วันนี้)</span>
+          </div>
+        </div>
+        <div class="sec"><div class="ti">รายได้เดือนนี้</div></div>
+        <div class="stats">
+          <div class="stat s-t"><div class="v">฿18,400</div><div class="l">รวมแล้ว</div></div>
+          <div class="stat s-p"><div class="v">฿1,840</div><div class="l">รอเข้า</div></div>
+        </div>
+        <div style="font-size:8px;color:#888780;text-align:center;margin-top:auto">ดู transaction history ทั้งหมด ›</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num teal">STEP 6 · PHARMACIST RECEIVES</div>
+      <div class="step-title">Push + balance update + bank notif</div>
+      <div class="step-body">Push: "💰 ได้รับ ฿1,600 จากร้านยาสุขใจ" · เปิดแอพเห็น income card · transaction บันทึกใน <code>payouts</code> table · bank notification จาก PromptPay (มาตรฐานไทย) · /me dashboard อัปเดต stats รายได้เดือน</div>
+    </div>
+  </div>
+
+  <div style="background:var(--purple-soft);border:0.5px solid var(--purple);border-radius:12px;padding:14px 18px;margin-top:20px">
+    <div style="font-size:11px;font-weight:600;color:var(--purple-dark);margin-bottom:6px">🔀 EDGE CASES (จะ design ทีหลัง)</div>
+    <div style="font-size:12px;color:var(--text-sec);line-height:1.7">
+      <b>1. Pharmacy cancel ก่อนงาน</b> · เภสัชยังไม่ทำ · auto-refund 100% · pharmacy เสีย Opn fee 1.65%<br>
+      <b>2. Pharmacist cancel ก่อนงาน</b> · auto-refund 100% · pharmacist อาจโดน rating penalty<br>
+      <b>3. Pharmacy ลืมกดปิดงาน</b> · auto-release หลัง 12 ชม. นับจากเวลาจบงาน (เภสัชต้องสร้าง dispute ถ้าไม่อยากให้ release)<br>
+      <b>4. ทั้งสองฝ่าย dispute</b> · admin เข้าดูหลักฐาน chat + รูป + เวลา clock-in/out · ตัดสินใน 1-7 วัน · ปล่อยให้ฝ่ายที่ถูก<br>
+      <b>5. Opn webhook ล้มเหลว</b> · retry 3 ครั้ง · ถ้าไม่ได้ flag admin manual review · ห้าม release จนกว่าจะ confirm
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- FLOW 7: KYC TIER 1 -->
+<!-- =================================================================== -->
+<section id="flow7">
+  <div class="section-head">
+    <div class="num">FLOW 7 / 7 · LIVE (Build #45)</div>
+    <h2>KYC Tier 1 — ยืนยันตัวตนกับ Phardee</h2>
+    <div class="desc">3-tier identity verification · ใช้ tier1 (manual review) ตอนนี้ · 5-step stepper (ID + selfie + license) · admin review ~24 ชม · push notify เมื่อตัดสินใจ · ผ่านแล้วได้ ✓ badge ใน applicants list + job listing</div>
+  </div>
+
+  <div class="signup-svg-wrap">
+    <svg viewBox="0 0 680 1180" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+      <defs>
+        <marker id="arr7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#888780"/>
+        </marker>
+        <marker id="arr7-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#E24B4A"/>
+        </marker>
+        <marker id="arr7-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#3B6D11"/>
+        </marker>
+      </defs>
+
+      <!-- STEP 0: ENTRY -->
+      <rect x="220" y="20" width="240" height="60" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="232" y="38" font-size="10" fill="#888780" font-weight="600">STEP 0 · ENTRY</text>
+      <text x="232" y="56" font-size="13" fill="#2C2C2A" font-weight="500">Profile menu → ยืนยันตัวตน</text>
+      <text x="232" y="71" font-size="11" fill="#888780">badge: ใหม่ / ✓ · เปิด /kyc</text>
+      <line x1="340" y1="80" x2="340" y2="105" stroke="#888780" stroke-width="1.5" marker-end="url(#arr7)"/>
+
+      <!-- STEP 1: PDPA CONSENT -->
+      <rect x="160" y="110" width="360" height="90" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+      <text x="172" y="128" font-size="10" fill="#854F0B" font-weight="600">STEP 1 · GATE · PDPA CONSENT</text>
+      <text x="172" y="146" font-size="13" fill="#412402" font-weight="500">3 checkboxes</text>
+      <text x="172" y="164" font-size="11" fill="#854F0B">• ยินยอมเก็บภาพ (PDPA ทั่วไป)</text>
+      <text x="172" y="180" font-size="11" fill="#854F0B">• ยินยอมประมวลผลใบหน้า (ม.26)</text>
+      <text x="172" y="196" font-size="11" fill="#854F0B">• ยินยอม Google Cloud (ม.28-29 · รอ DPA)</text>
+      <line x1="340" y1="200" x2="340" y2="225" stroke="#888780" stroke-width="1.5" marker-end="url(#arr7)"/>
+
+      <!-- CAPTURE LABEL -->
+      <text x="340" y="248" font-size="10" fill="#0F6E56" font-weight="600" text-anchor="middle">STEPS 2-4 · CAPTURE (sequential)</text>
+
+      <!-- STEP 2: ID CARD -->
+      <rect x="20" y="260" width="200" height="80" rx="10" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+      <text x="32" y="278" font-size="10" fill="#0F6E56" font-weight="600">STEP 2</text>
+      <text x="32" y="296" font-size="13" fill="#04342C" font-weight="500">บัตรประชาชน</text>
+      <text x="32" y="312" font-size="11" fill="#0F6E56">กล้องหลัง · เลข 13 หลัก</text>
+      <text x="32" y="326" font-size="11" fill="#0F6E56">→ kyc-id-cards/</text>
+
+      <!-- STEP 3: SELFIE -->
+      <rect x="240" y="260" width="200" height="80" rx="10" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+      <text x="252" y="278" font-size="10" fill="#0F6E56" font-weight="600">STEP 3</text>
+      <text x="252" y="296" font-size="13" fill="#04342C" font-weight="500">Selfie</text>
+      <text x="252" y="312" font-size="11" fill="#0F6E56">กล้องหน้า · ไม่ใส่หน้ากาก</text>
+      <text x="252" y="326" font-size="11" fill="#0F6E56">→ kyc-selfies/</text>
+
+      <!-- STEP 4: LICENSE -->
+      <rect x="460" y="260" width="200" height="80" rx="10" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+      <text x="472" y="278" font-size="10" fill="#0F6E56" font-weight="600">STEP 4</text>
+      <text x="472" y="296" font-size="13" fill="#04342C" font-weight="500">ใบประกอบ</text>
+      <text x="472" y="312" font-size="11" fill="#0F6E56">ภ. / ขย.1</text>
+      <text x="472" y="326" font-size="11" fill="#0F6E56">→ kyc-licenses/</text>
+
+      <!-- Arrows step 2→3→4 -->
+      <line x1="220" y1="300" x2="240" y2="300" stroke="#1D9E75" stroke-width="1.5" marker-end="url(#arr7-green)"/>
+      <line x1="440" y1="300" x2="460" y2="300" stroke="#1D9E75" stroke-width="1.5" marker-end="url(#arr7-green)"/>
+
+      <!-- Down arrow from step 4 to step 5 -->
+      <path d="M 560 340 L 560 365 L 340 365 L 340 385" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arr7)"/>
+
+      <!-- STEP 5: REVIEW -->
+      <rect x="220" y="390" width="240" height="64" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="232" y="408" font-size="10" fill="#888780" font-weight="600">STEP 5 · REVIEW</text>
+      <text x="232" y="426" font-size="13" fill="#2C2C2A" font-weight="500">preview 3 รูป → กดส่ง</text>
+      <text x="232" y="441" font-size="11" fill="#888780">draft → submitted · /kyc/status</text>
+      <line x1="340" y1="454" x2="340" y2="480" stroke="#888780" stroke-width="1.5" marker-end="url(#arr7)"/>
+
+      <!-- STEP 6: ADMIN REVIEW -->
+      <rect x="160" y="485" width="360" height="110" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+      <text x="172" y="503" font-size="10" fill="#3C3489" font-weight="600">STEP 6 · ADMIN REVIEW</text>
+      <text x="172" y="521" font-size="13" fill="#26215C" font-weight="500">Queue at /admin/kyc · ~24 ชม</text>
+      <text x="172" y="538" font-size="11" fill="#3C3489">• Audit log ทุกการเปิดรูป (PDPA + พรบ.คอม)</text>
+      <text x="172" y="553" font-size="11" fill="#3C3489">• Signed URL TTL 5 นาที</text>
+      <text x="172" y="568" font-size="11" fill="#3C3489">• Checklist 4 ข้อ: ชื่อตรง / เลขชัด / ไม่เบลอ / ตราครบ</text>
+      <text x="172" y="583" font-size="11" fill="#3C3489">• 3 ปุ่ม: approve / reject / more-info</text>
+
+      <!-- Push notification badge (below STEP 6, not overlapping) -->
+      <rect x="160" y="608" width="360" height="40" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5" stroke-dasharray="3 2"/>
+      <text x="172" y="624" font-size="10" fill="#854F0B" font-weight="600">⚡ build60 · push notification on decision</text>
+      <text x="172" y="640" font-size="11" fill="#412402">→ deep-link to /me/profile (license) หรือ /kyc/status (KYC)</text>
+
+      <!-- Decision labels -->
+      <text x="100" y="678" font-size="10" fill="#3B6D11" font-weight="600">approve</text>
+      <text x="320" y="678" font-size="10" fill="#888780" font-weight="600">more-info</text>
+      <text x="560" y="678" font-size="10" fill="#A32D2D" font-weight="600">reject</text>
+
+      <!-- Decision arrows: STEP6 → 7a/b/c -->
+      <line x1="230" y1="648" x2="120" y2="690" stroke="#3B6D11" stroke-width="1.5" marker-end="url(#arr7-green)"/>
+      <line x1="340" y1="648" x2="340" y2="690" stroke="#888780" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <line x1="450" y1="648" x2="560" y2="690" stroke="#E24B4A" stroke-width="1.5" marker-end="url(#arr7-red)"/>
+
+      <!-- STEP 7a: APPROVED -->
+      <rect x="20" y="695" width="200" height="115" rx="10" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+      <text x="32" y="713" font-size="10" fill="#3B6D11" font-weight="600">STEP 7a · APPROVED</text>
+      <text x="32" y="731" font-size="13" fill="#173404" font-weight="500">identity_tier = tier1</text>
+      <text x="32" y="749" font-size="11" fill="#3B6D11">• ✓ badge applicants list</text>
+      <text x="32" y="763" font-size="11" fill="#3B6D11">• ✓ badge job listing</text>
+      <text x="32" y="777" font-size="11" fill="#3B6D11">• ✓ badge profile menu</text>
+      <text x="32" y="794" font-size="11" fill="#3B6D11">→ trust ↑ matching ดีขึ้น</text>
+
+      <!-- STEP 7b: MORE INFO -->
+      <rect x="240" y="695" width="200" height="115" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+      <text x="252" y="713" font-size="10" fill="#888780" font-weight="600">STEP 7b · MORE INFO</text>
+      <text x="252" y="731" font-size="13" fill="#2C2C2A" font-weight="500">status = draft</text>
+      <text x="252" y="749" font-size="11" fill="#888780">admin ขอเอกสารเพิ่ม</text>
+      <text x="252" y="763" font-size="11" fill="#888780">user re-upload ได้</text>
+      <text x="252" y="777" font-size="11" fill="#888780">(เช่นรูปไม่ชัด ·</text>
+      <text x="252" y="791" font-size="11" fill="#888780">ขอถ่ายใหม่)</text>
+
+      <!-- STEP 7c: REJECTED -->
+      <rect x="460" y="695" width="200" height="115" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+      <text x="472" y="713" font-size="10" fill="#A32D2D" font-weight="600">STEP 7c · REJECTED</text>
+      <text x="472" y="731" font-size="13" fill="#501313" font-weight="500">status = failed</text>
+      <text x="472" y="749" font-size="11" fill="#A32D2D">• เห็นเหตุผล /kyc/status</text>
+      <text x="472" y="763" font-size="11" fill="#A32D2D">• push: ปฏิเสธ + reason</text>
+      <text x="472" y="777" font-size="11" fill="#A32D2D">• re-submit ได้</text>
+      <text x="472" y="794" font-size="11" fill="#A32D2D">• tier ไม่เปลี่ยน</text>
+
+      <!-- Re-upload note (simple text, no arrows to avoid clutter) -->
+      <text x="340" y="835" font-size="10" fill="#888780" font-style="italic" text-anchor="middle">↻ more-info / rejected → user re-upload (กลับไปทำ STEP 2-4 ใหม่)</text>
+
+      <!-- TIER LADDER (FUTURE) -->
+      <rect x="40" y="860" width="600" height="90" rx="10" fill="#fff" stroke="#888780" stroke-width="0.5" stroke-dasharray="4 3"/>
+      <text x="52" y="878" font-size="10" fill="#888780" font-weight="600">FUTURE TIERS (planned · Sprint 2+)</text>
+      <text x="52" y="898" font-size="12" fill="#2C2C2A" font-weight="500">tier1 (manual review · ปัจจุบัน) → tier2 (ThaID) → tier3 (NDID)</text>
+      <text x="52" y="916" font-size="11" fill="#888780">Auto-verify: Google Vision OCR + AWS Rekognition face match (รอลงนาม DPA/SCC)</text>
+      <text x="52" y="932" font-size="11" fill="#888780">Auto-decision: OCR score &gt; threshold → ลด admin workload · เร็วขึ้นจาก 24ชม → instant</text>
+
+      <!-- LEGEND -->
+      <g transform="translate(20, 970)">
+        <text x="0" y="0" font-size="10" fill="#888780" font-weight="600">LEGEND</text>
+        <rect x="0" y="10" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+        <text x="20" y="21" font-size="11" fill="#888780">neutral</text>
+        <rect x="80" y="10" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+        <text x="100" y="21" font-size="11" fill="#888780">gate / push</text>
+        <rect x="190" y="10" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
+        <text x="210" y="21" font-size="11" fill="#888780">capture</text>
+        <rect x="280" y="10" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+        <text x="300" y="21" font-size="11" fill="#888780">admin</text>
+        <rect x="360" y="10" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#639922" stroke-width="0.5"/>
+        <text x="380" y="21" font-size="11" fill="#888780">verified</text>
+        <rect x="450" y="10" width="14" height="14" rx="3" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+        <text x="470" y="21" font-size="11" fill="#888780">rejected</text>
+      </g>
+
+      <!-- TECH STACK card -->
+      <g transform="translate(20, 1020)">
+        <rect x="0" y="0" width="640" height="90" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+        <text x="12" y="20" font-size="10" fill="#888780" font-weight="600">TECH STACK · Build #45</text>
+        <text x="12" y="40" font-size="11" fill="#2C2C2A"><tspan font-weight="600">Table:</tspan> kyc_verifications — paths + OCR scores + decisions + admin_note</text>
+        <text x="12" y="58" font-size="11" fill="#2C2C2A"><tspan font-weight="600">Audit:</tspan> admin_audit_log — view/approve/reject/more-info logged</text>
+        <text x="12" y="76" font-size="11" fill="#2C2C2A"><tspan font-weight="600">RPCs:</tspan> admin_approve_kyc · admin_reject_kyc · admin_request_more_kyc_info + build60 push</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<footer style="text-align:center;color:var(--text-ter);font-size:11px;padding:24px 0">
+  Phardee Flows · generated 2026-05-26 · 7 / 7 flows · live: 1-5, 7 (Build #45) · proposed: 6 (รอจดบริษัท + legal · Opn Payments + DIY escrow)
+</footer>
+
+</div>
+</body>
+</html>
